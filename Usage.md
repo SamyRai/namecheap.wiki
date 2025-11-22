@@ -1,6 +1,6 @@
 # Usage Guide
 
-## 📚 Table of Contents
+## Table of Contents
 
 - [Account Management](#-account-management)
 - [Domain Management](#-domain-management)
@@ -15,7 +15,7 @@
 
 ---
 
-## 👤 Account Management
+## Account Management
 
 ### Command Reference
 
@@ -62,7 +62,7 @@ namecheap-dns account show
 
 </details>
 
-## 🌐 Domain Management
+## Domain Management
 
 ### Command Reference
 
@@ -88,7 +88,7 @@ test.com                   2025-12-20   No          Yes
 demo.org                   2026-03-10   Yes         No
 ```
 
-## 📝 DNS Record Management
+## DNS Record Management
 
 ### Command Reference
 
@@ -105,7 +105,7 @@ demo.org                   2026-03-10   Yes         No
 
 ---
 
-## 📋 DNS Record Types
+## DNS Record Types
 
 | Type | Description | Example Value |
 |------|-------------|---------------|
@@ -119,7 +119,7 @@ demo.org                   2026-03-10   Yes         No
 
 > **💡 Tip:** Use `@` for root domain, not empty string. Example: `namecheap-dns dns add example.com @ A 192.0.2.1`
 
-## 💡 Examples
+## Examples
 
 ### Basic DNS Operations
 

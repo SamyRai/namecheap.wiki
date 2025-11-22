@@ -1,6 +1,6 @@
 # Configuration
 
-## 📖 Overview
+## Overview
 
 Namecheap DNS Manager supports **multiple accounts**, allowing you to manage domains across different Namecheap accounts from a single tool.
 
@@ -8,7 +8,7 @@ Namecheap DNS Manager supports **multiple accounts**, allowing you to manage dom
 
 ---
 
-## 📁 Configuration File Locations
+## Configuration File Locations
 
 The tool automatically detects configuration files in this **priority order**:
 
@@ -20,7 +20,7 @@ The tool automatically detects configuration files in this **priority order**:
 
 > **Note:** The first found config file is used. Project directory config takes precedence.
 
-## 📝 Configuration File Structure
+## Configuration File Structure
 
 <details>
 <summary><strong>View complete configuration example</strong></summary>

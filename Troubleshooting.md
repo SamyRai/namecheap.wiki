@@ -4,7 +4,7 @@
 
 ---
 
-## 🔍 Common Issues and Solutions
+## Common Issues and Solutions
 
 ### Configuration Issues
 

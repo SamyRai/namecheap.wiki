@@ -1,10 +1,10 @@
 # Contributing
 
-> **Thank you for your interest in contributing to Namecheap DNS Manager!** 🎉
+> **Thank you for your interest in contributing to Namecheap DNS Manager!**
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -67,7 +67,7 @@ make lint
 
 ---
 
-## 📐 Code Standards
+## Code Standards
 
 ### Go Code Style
 
@@ -142,8 +142,8 @@ See [Plugins](Plugins) wiki page and:
 - [ ] Code follows project style
 - [ ] Tests added/updated
 - [ ] Documentation updated
-- [ ] Linter passes (`make lint`)
-- [ ] All tests pass (`make test`)
+- [ ] Linter passes
+- [ ] All tests pass
 - [ ] No breaking changes (or documented)
 
 ## Code Review

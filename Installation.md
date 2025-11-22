@@ -1,6 +1,6 @@
 # Installation
 
-## 📋 Prerequisites
+## Prerequisites
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
@@ -12,7 +12,7 @@
 
 ---
 
-## 🛠️ Installation Methods
+## Installation Methods
 
 ### Option 1: Build from Source ⭐ Recommended
 
@@ -74,7 +74,7 @@ This installs to `$GOPATH/bin` or `$GOBIN`.
 
 ---
 
-## ✅ Verify Installation
+## Verify Installation
 
 Run the version command to verify installation:
 
@@ -91,7 +91,7 @@ namecheap-dns version 0.1.0
 
 ---
 
-## 🎯 Next Steps
+## Next Steps
 
 After installation, proceed to:
 
@@ -100,7 +100,7 @@ After installation, proceed to:
 
 ---
 
-## 🔧 Development Setup
+## Development Setup
 
 For contributors, additional setup is required:
 

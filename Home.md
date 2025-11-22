@@ -25,32 +25,32 @@
 
 ---
 
-## 📚 Documentation Index
+## Documentation Index
 
 | Section | Description | Link |
 |---------|-------------|------|
-| 📦 **Installation** | Get started with installation | [Installation Guide →](Installation) |
-| ⚙️ **Configuration** | Set up accounts and credentials | [Configuration Guide →](Configuration) |
-| 🚀 **Usage** | Learn how to use the tool | [Usage Guide →](Usage) |
-| 🔌 **Plugins** | Extend functionality with plugins | [Plugins Documentation →](Plugins) |
-| 🔧 **Troubleshooting** | Solve common issues | [Troubleshooting Guide →](Troubleshooting) |
-| 🤝 **Contributing** | Contribute to the project | [Contributing Guide →](Contributing) |
+| **Installation** | Get started with installation | [Installation Guide →](Installation) |
+| **Configuration** | Set up accounts and credentials | [Configuration Guide →](Configuration) |
+| **Usage** | Learn how to use the tool | [Usage Guide →](Usage) |
+| **Plugins** | Extend functionality with plugins | [Plugins Documentation →](Plugins) |
+| **Troubleshooting** | Solve common issues | [Troubleshooting Guide →](Troubleshooting) |
+| **Contributing** | Contribute to the project | [Contributing Guide →](Contributing) |
 
-## 🎯 What is Namecheap DNS Manager?
+## What is Namecheap DNS Manager?
 
 A command-line interface for managing Namecheap domains and DNS records with **multi-account support**.
 
-### ✨ Key Features
+### Key Features
 
-- ✅ **Multi-Account Management**: Configure and switch between multiple Namecheap accounts
-- ✅ **Domain Management**: List, check, and manage your domains
-- ✅ **DNS Management**: Create, update, and delete DNS records
-- ✅ **Bulk Operations**: Perform multiple DNS operations at once
-- ✅ **Account Switching**: Easy switching between different accounts
-- ✅ **Plugin System**: Extensible plugin architecture for custom functionality
-- ✅ **Secure Configuration**: API keys and credentials stored securely
+- **Multi-Account Management**: Configure and switch between multiple Namecheap accounts
+- **Domain Management**: List, check, and manage your domains
+- **DNS Management**: Create, update, and delete DNS records
+- **Bulk Operations**: Perform multiple DNS operations at once
+- **Account Switching**: Easy switching between different accounts
+- **Plugin System**: Extensible plugin architecture for custom functionality
+- **Secure Configuration**: API keys and credentials stored securely
 
-## 🚀 Quick Start
+## Quick Start
 
 > **Get up and running in 3 steps:**
 
@@ -68,29 +68,29 @@ make build
 
 ---
 
-## 🔗 Repository Links
+## Repository Links
 
 | Resource | Link |
 |----------|------|
-| 📦 **Repository** | [github.com/SamyRai/namecheap](https://github.com/SamyRai/namecheap) |
-| 🐛 **Issues** | [Report Issues](https://github.com/SamyRai/namecheap/issues) |
-| 📝 **Releases** | [View Releases](https://github.com/SamyRai/namecheap/releases) |
-| 📄 **License** | [MIT License](https://github.com/SamyRai/namecheap/blob/master/LICENSE) |
-| 📋 **Versioning** | [VERSIONING.md](https://github.com/SamyRai/namecheap/blob/master/VERSIONING.md) |
+| **Repository** | [github.com/SamyRai/namecheap](https://github.com/SamyRai/namecheap) |
+| **Issues** | [Report Issues](https://github.com/SamyRai/namecheap/issues) |
+| **Releases** | [View Releases](https://github.com/SamyRai/namecheap/releases) |
+| **License** | [MIT License](https://github.com/SamyRai/namecheap/blob/master/LICENSE) |
+| **Versioning** | [VERSIONING.md](https://github.com/SamyRai/namecheap/blob/master/VERSIONING.md) |
 
 ---
 
-## 📊 Version Information
+## Version Information
 
 | Version | Status | Release Date |
 |---------|--------|--------------|
-| **0.1.0** | 🟡 Pre-release | 2025-11-22 |
+| **0.1.0** | Pre-release | 2025-11-22 |
 
 > **Note:** For detailed version management, see [VERSIONING.md](https://github.com/SamyRai/namecheap/blob/master/VERSIONING.md) in the main repository.
 
 ---
 
-## 💡 Example Usage
+## Example Usage
 
 ```bash
 # List all domains

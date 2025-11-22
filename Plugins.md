@@ -6,7 +6,7 @@ Namecheap DNS Manager features a **plugin system** that allows you to extend fun
 
 ---
 
-## 🔌 Built-in Plugins
+## Built-in Plugins
 
 ### Migadu Email Hosting
 
@@ -58,7 +58,7 @@ namecheap-dns migadu verify example.com
 
 ---
 
-## 📋 Plugin Management
+## Plugin Management
 
 ### List All Plugins
 
@@ -80,9 +80,9 @@ namecheap-dns plugin info migadu
 ```
 
 **Output includes:**
-- ✅ Plugin name and version
-- ✅ Description
-- ✅ Available commands with details
+- Plugin name and version
+- Description
+- Available commands with details
 
 ## Creating Custom Plugins
 
@@ -114,19 +114,19 @@ type Plugin interface {
 
 ### Best Practices
 
-- ✅ Validate all inputs
-- ✅ Support `--dry-run` flag
-- ✅ Check for existing records before modifying
-- ✅ Provide clear error messages
-- ✅ Use DNS constants from `pkg/dns` package
+- Validate all inputs
+- Support `--dry-run` flag
+- Check for existing records before modifying
+- Provide clear error messages
+- Use DNS constants from `pkg/dns` package
 
 ---
 
-## 📚 Plugin Development
+## Plugin Development
 
 For detailed plugin development guide, see:
 
-👉 **[Plugin Development Guide](Plugin-Development)** - Complete guide with examples
+**[Plugin Development Guide](Plugin-Development)** - Complete guide with examples
 
 ## Contributing Plugins
 

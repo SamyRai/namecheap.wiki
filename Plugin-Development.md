@@ -4,13 +4,13 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
 The plugin system allows you to extend the functionality of Namecheap DNS Manager with custom integrations for email providers, DNS services, or any other use case.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### Plugin Interface
 
@@ -39,7 +39,7 @@ Each plugin can provide multiple commands. Commands receive a `Context` that pro
 
 ---
 
-## 🚀 Creating a Plugin
+## Creating a Plugin
 
 ### Step 1: Create Plugin Package
 
@@ -249,7 +249,7 @@ namecheap-dns plugin myemail setup example.com --dry-run
 
 ---
 
-## 📋 Plugin Context
+## Plugin Context
 
 The `Context` provided to plugin commands includes:
 
@@ -263,19 +263,19 @@ The `Context` provided to plugin commands includes:
 
 ---
 
-## ✅ Best Practices
+## Best Practices
 
-1. **✅ Validate Input**: Always validate domain names and other inputs
-2. **✅ Support Dry Run**: Implement `--dry-run` flag support
-3. **✅ Conflict Detection**: Check for existing records before modifying
-4. **✅ Clear Output**: Use `ctx.Output` for all user-facing messages
-5. **✅ Error Handling**: Return descriptive errors with context
-6. **✅ Documentation**: Provide clear descriptions for all commands
-7. **✅ Use Constants**: Use DNS constants from `dns` package (e.g., `dns.RecordTypeMX`, `dns.DefaultTTL`)
+1. **Validate Input**: Always validate domain names and other inputs
+2. **Support Dry Run**: Implement `--dry-run` flag support
+3. **Conflict Detection**: Check for existing records before modifying
+4. **Clear Output**: Use `ctx.Output` for all user-facing messages
+5. **Error Handling**: Return descriptive errors with context
+6. **Documentation**: Provide clear descriptions for all commands
+7. **Use Constants**: Use DNS constants from `dns` package (e.g., `dns.RecordTypeMX`, `dns.DefaultTTL`)
 
 ---
 
-## 🔧 Extending the System
+## Extending the System
 
 To add new plugin types or capabilities:
 
@@ -286,7 +286,7 @@ To add new plugin types or capabilities:
 
 ---
 
-## 📚 Reference
+## Reference
 
 - [Plugin Interface Source](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/plugin.go)
 - [Migadu Plugin Example](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/migadu/migadu.go)
@@ -294,7 +294,7 @@ To add new plugin types or capabilities:
 
 ---
 
-## 🤝 Contributing Plugins
+## Contributing Plugins
 
 If you create a useful plugin, consider contributing it back to the project:
 
