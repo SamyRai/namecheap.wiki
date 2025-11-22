@@ -1,25 +1,29 @@
 # Configuration
 
-## Overview
+## 📖 Overview
 
-Namecheap DNS Manager supports multiple accounts, allowing you to manage domains across different Namecheap accounts from a single tool.
+Namecheap DNS Manager supports **multiple accounts**, allowing you to manage domains across different Namecheap accounts from a single tool.
 
-## Configuration File Locations
+> **💡 Tip:** You can switch between accounts easily or use a specific account for individual commands.
 
-The tool automatically detects configuration files in this priority order:
+---
 
-1. **Project Directory** (Recommended for development):
-   - `./configs/.namecheap-dns.yaml`
-   - Automatically found when running from project directory
+## 📁 Configuration File Locations
 
-2. **Home Directory** (Fallback):
-   - `~/.namecheap-dns.yaml`
-   - Used when no project config is found
+The tool automatically detects configuration files in this **priority order**:
 
-3. **Custom Location**:
-   - `./namecheap-dns --config /path/to/config.yaml`
+| Priority | Location | Use Case |
+|----------|----------|----------|
+| **1** | `./configs/.namecheap-dns.yaml` | 🛠️ Development (project directory) |
+| **2** | `~/.namecheap-dns.yaml` | 🏠 Production (home directory) |
+| **3** | `--config /path/to/config.yaml` | 🎯 Custom location (via flag) |
 
-## Configuration File Structure
+> **Note:** The first found config file is used. Project directory config takes precedence.
+
+## 📝 Configuration File Structure
+
+<details>
+<summary><strong>View complete configuration example</strong></summary>
 
 ```yaml
 accounts:
@@ -39,8 +43,29 @@ accounts:
     use_sandbox: false
     description: "Work account"
 
+  sandbox:
+    username: "sandbox-username"
+    api_user: "sandbox-api-user"
+    api_key: "sandbox-api-key"
+    client_ip: "your.public.ip.address"
+    use_sandbox: true
+    description: "Testing environment"
+
 current_account: "default"
 ```
+
+</details>
+
+### Configuration Fields
+
+| Field | Required | Description | Example |
+|-------|----------|-------------|---------|
+| `username` | ✅ Yes | Namecheap account username | `"myusername"` |
+| `api_user` | ✅ Yes | API username (may differ from username) | `"myapiuser"` |
+| `api_key` | ✅ Yes | API key from Namecheap | `"abc123..."` |
+| `client_ip` | ✅ Yes | Your public IP address | `"203.0.113.1"` |
+| `use_sandbox` | ❌ No | Use sandbox environment (default: `false`) | `true` or `false` |
+| `description` | ❌ No | Account description | `"My main account"` |
 
 ## Getting Your API Credentials
 

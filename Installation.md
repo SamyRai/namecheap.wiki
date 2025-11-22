@@ -1,57 +1,119 @@
 # Installation
 
-## Prerequisites
+## 📋 Prerequisites
 
-- Go 1.22 or later (for building from source)
-- Namecheap API credentials
-- Public IP address (for API access)
+| Requirement | Version | Notes |
+|-------------|---------|-------|
+| **Go** | 1.22+ | Required for building from source |
+| **Namecheap API** | - | API credentials needed |
+| **Public IP** | - | Must be whitelisted in Namecheap |
 
-## Installation Methods
+> **Note:** For API setup instructions, see [Configuration Guide](Configuration).
 
-### Option 1: Build from Source
+---
+
+## 🛠️ Installation Methods
+
+### Option 1: Build from Source ⭐ Recommended
+
+<details>
+<summary><strong>Click to expand installation steps</strong></summary>
+
+#### Step 1: Clone Repository
 
 ```bash
-# Clone the repository
 git clone https://github.com/SamyRai/namecheap.git
 cd namecheap
+```
 
-# Build the binary
+#### Step 2: Build Binary
+
+```bash
+# Using Make (recommended)
 make build
 
 # Or build directly
 go build -o namecheap-dns ./main.go
+```
 
-# Install to system (optional)
+#### Step 3: Install to System (Optional)
+
+```bash
 make install
 ```
 
+This installs to `$GOPATH/bin` or `$GOBIN`.
+
+</details>
+
 ### Option 2: Download Pre-built Binaries
 
-Download the latest release from: https://github.com/SamyRai/namecheap/releases
+<details>
+<summary><strong>Click to expand download instructions</strong></summary>
 
-Extract and add to your PATH:
+1. **Download** the latest release from: [Releases](https://github.com/SamyRai/namecheap/releases)
 
-```bash
-# Linux/macOS
-chmod +x namecheap-dns
-sudo mv namecheap-dns /usr/local/bin/
+2. **Extract** the archive for your platform:
+   - `namecheap-dns-linux-amd64` (Linux)
+   - `namecheap-dns-darwin-amd64` (macOS Intel)
+   - `namecheap-dns-darwin-arm64` (macOS Apple Silicon)
+   - `namecheap-dns-windows-amd64.exe` (Windows)
 
-# Windows
-# Add the directory containing namecheap-dns.exe to your PATH
-```
+3. **Add to PATH:**
 
-## Verify Installation
+   ```bash
+   # Linux/macOS
+   chmod +x namecheap-dns
+   sudo mv namecheap-dns /usr/local/bin/
+   
+   # Windows
+   # Add the directory containing namecheap-dns.exe to your PATH
+   ```
+
+</details>
+
+---
+
+## ✅ Verify Installation
+
+Run the version command to verify installation:
 
 ```bash
 namecheap-dns --version
 ```
 
-Expected output:
+**Expected output:**
 ```
 namecheap-dns version 0.1.0
 ```
 
-## Next Steps
+> **Success!** If you see the version, installation is complete.
 
-After installation, proceed to [Configuration](Configuration) to set up your Namecheap accounts.
+---
+
+## 🎯 Next Steps
+
+After installation, proceed to:
+
+1. **[Configuration Guide](Configuration)** - Set up your Namecheap accounts
+2. **[Usage Guide](Usage)** - Learn how to use the tool
+
+---
+
+## 🔧 Development Setup
+
+For contributors, additional setup is required:
+
+```bash
+# Install development tools
+make dev-setup
+
+# Run tests
+make test
+
+# Run linter
+make lint
+```
+
+See [Contributing Guide](Contributing) for more details.
 

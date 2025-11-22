@@ -1,121 +1,189 @@
 # Usage Guide
 
-## Basic Commands
+## 📚 Table of Contents
 
-### Account Management
+- [Account Management](#-account-management)
+- [Domain Management](#-domain-management)
+- [DNS Record Management](#-dns-record-management)
+- [DNS Record Types](#-dns-record-types)
+- [Examples](#-examples)
+- [Using Specific Accounts](#-using-specific-accounts)
+- [Plugins](#-plugins)
+- [Bulk Operations](#-bulk-operations)
+- [Getting Help](#-getting-help)
+- [Common Workflows](#-common-workflows)
+
+---
+
+## 👤 Account Management
+
+### Command Reference
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `account list` | List all configured accounts | `namecheap-dns account list` |
+| `account add [name]` | Add new account (interactive) | `namecheap-dns account add work` |
+| `account switch <name>` | Switch default account | `namecheap-dns account switch work` |
+| `account show [name]` | Show account details | `namecheap-dns account show` |
+| `account edit [name]` | Edit account (interactive) | `namecheap-dns account edit work` |
+| `account remove <name>` | Remove account | `namecheap-dns account remove work` |
+
+### Examples
+
+<details>
+<summary><strong>View account management examples</strong></summary>
 
 ```bash
 # List all accounts
 namecheap-dns account list
+# Output:
+#   default (current)
+#   work
+#   personal
 
-# Add new account
-namecheap-dns account add [name]
+# Add new account interactively
+namecheap-dns account add work
+# Prompts for: username, API user, API key, client IP, sandbox mode, description
 
-# Switch to account
-namecheap-dns account switch <name>
+# Switch default account
+namecheap-dns account switch work
+# Now 'work' is the default account
 
-# Show account details
-namecheap-dns account show [name]
-
-# Edit account
-namecheap-dns account edit [name]
-
-# Remove account
-namecheap-dns account remove <name>
+# Show current account details (API keys are masked)
+namecheap-dns account show
+# Output:
+#   Account: work
+#   Username: workuser
+#   API User: workapiuser
+#   API Key: abcd***xyz
+#   Client IP: 203.0.113.1
+#   Sandbox: false
 ```
 
-### Domain Management
+</details>
+
+## 🌐 Domain Management
+
+### Command Reference
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `domain list` | List all domains | `namecheap-dns domain list` |
+| `domain info <domain>` | Get domain details | `namecheap-dns domain info example.com` |
+| `domain check <domain>` | Check availability | `namecheap-dns domain check example.com` |
+| `domain renew <domain> [years]` | Renew domain | `namecheap-dns domain renew example.com 1` |
+| `domain nameservers get <domain>` | Get nameservers | `namecheap-dns domain nameservers get example.com` |
+| `domain nameservers set <domain> <ns1> [ns2]...` | Set nameservers | `namecheap-dns domain nameservers set example.com ns1.example.com ns2.example.com` |
+| `domain nameservers default <domain>` | Reset to default | `namecheap-dns domain nameservers default example.com` |
+
+### Domain List Output
 
 ```bash
-# List all domains
-namecheap-dns domain list
+$ namecheap-dns domain list
 
-# Get domain information
-namecheap-dns domain info <domain>
-
-# Check domain availability
-namecheap-dns domain check <domain>
-
-# Renew domain
-namecheap-dns domain renew <domain> [years]
-
-# Get nameservers
-namecheap-dns domain nameservers get <domain>
-
-# Set nameservers
-namecheap-dns domain nameservers set <domain> <ns1> [ns2] [ns3] [ns4]
-
-# Reset to default nameservers
-namecheap-dns domain nameservers default <domain>
+Domain                    Expires        Auto-Renew  Premium
+────────────────────────────────────────────────────────────
+example.com               2026-01-15   Yes         No
+test.com                   2025-12-20   No          Yes
+demo.org                   2026-03-10   Yes         No
 ```
 
-### DNS Record Management
+## 📝 DNS Record Management
 
-```bash
-# List DNS records
-namecheap-dns dns list <domain>
+### Command Reference
 
-# Add DNS record
-namecheap-dns dns add <domain> <host> <type> <value> [ttl]
+| Command | Description | Example |
+|---------|-------------|---------|
+| `dns list <domain>` | List all DNS records | `namecheap-dns dns list example.com` |
+| `dns add <domain> <host> <type> <value> [ttl]` | Add DNS record | `namecheap-dns dns add example.com www A 192.0.2.1` |
+| `dns update <domain> <host> <type> <value> [ttl]` | Update DNS record | `namecheap-dns dns update example.com www A 192.0.2.2` |
+| `dns delete <domain> <host> <type>` | Delete DNS record | `namecheap-dns dns delete example.com www A` |
+| `dns clear <domain>` | Clear all records | `namecheap-dns dns clear example.com` |
+| `dns bulk <domain> <file>` | Bulk operations | `namecheap-dns dns bulk example.com ops.yaml` |
+| `dns import <domain> <file>` | Import zone file | `namecheap-dns dns import example.com zone.txt` |
+| `dns export <domain> [file]` | Export zone file | `namecheap-dns dns export example.com` |
 
-# Update DNS record
-namecheap-dns dns update <domain> <host> <type> <value> [ttl]
+---
 
-# Delete DNS record
-namecheap-dns dns delete <domain> <host> <type>
+## 📋 DNS Record Types
 
-# Clear all records (with confirmation)
-namecheap-dns dns clear <domain>
+| Type | Description | Example Value |
+|------|-------------|---------------|
+| **A** | IPv4 address | `192.0.2.1` |
+| **AAAA** | IPv6 address | `2001:db8::1` |
+| **CNAME** | Canonical name | `www.example.com` |
+| **MX** | Mail exchange | `mail.example.com` (priority: 10) |
+| **TXT** | Text record | `"v=spf1 include:_spf.example.com ~all"` |
+| **NS** | Name server | `ns1.example.com` |
+| **SRV** | Service record | `_service._tcp.example.com` |
 
-# Bulk operations
-namecheap-dns dns bulk <domain> <file>
+> **💡 Tip:** Use `@` for root domain, not empty string. Example: `namecheap-dns dns add example.com @ A 192.0.2.1`
 
-# Import zone file
-namecheap-dns dns import <domain> <file>
+## 💡 Examples
 
-# Export zone file
-namecheap-dns dns export <domain> [file]
-```
+### Basic DNS Operations
 
-## DNS Record Types
-
-Supported record types:
-- **A**: IPv4 address
-- **AAAA**: IPv6 address
-- **CNAME**: Canonical name
-- **MX**: Mail exchange
-- **TXT**: Text record
-- **NS**: Name server
-- **SRV**: Service record
-
-## Examples
-
-### Add an A Record
+<details>
+<summary><strong>Add an A Record</strong></summary>
 
 ```bash
 namecheap-dns dns add example.com www A 192.0.2.1
+
+# Output:
+# ✅ Successfully added A record: www.example.com -> 192.0.2.1
 ```
 
-### Add an MX Record
+</details>
+
+<details>
+<summary><strong>Add an MX Record</strong></summary>
 
 ```bash
 namecheap-dns dns add example.com @ MX mail.example.com 10
+
+# Output:
+# ✅ Successfully added MX record: @example.com -> mail.example.com (priority: 10)
 ```
 
-### Add a CNAME Record
+> **Note:** MX records require a priority number (lower = higher priority)
+
+</details>
+
+<details>
+<summary><strong>Add a CNAME Record</strong></summary>
 
 ```bash
 namecheap-dns dns add example.com www CNAME example.com
+
+# Output:
+# ✅ Successfully added CNAME record: www.example.com -> example.com
 ```
 
-### List Records by Type
+</details>
+
+<details>
+<summary><strong>Add a TXT Record (SPF)</strong></summary>
+
+```bash
+namecheap-dns dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
+
+# Output:
+# ✅ Successfully added TXT record: @example.com -> "v=spf1 include:_spf.example.com ~all"
+```
+
+</details>
+
+### Filtering Records
 
 ```bash
 # List only A records
 namecheap-dns dns list example.com | grep "A "
 
-# List only MX records
+# List only MX records  
 namecheap-dns dns list example.com | grep "MX "
+
+# List records for specific host
+namecheap-dns dns list example.com | grep "www"
 ```
 
 ## Using Specific Accounts
