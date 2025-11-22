@@ -99,9 +99,12 @@ type Plugin interface {
 }
 ```
 
-### Example Plugin Structure
+### Quick Start
 
-See the [Plugin Example](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/EXAMPLE.md) in the main repository for a complete example.
+1. **Create plugin package**: `pkg/plugin/myplugin/`
+2. **Implement interface**: Implement all required methods
+3. **Register plugin**: Add to `cmd/root.go`
+4. **Test**: Use `namecheap-dns plugin list` to verify
 
 ### Key Components
 
