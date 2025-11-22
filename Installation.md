@@ -65,7 +65,7 @@ This installs to `$GOPATH/bin` or `$GOBIN`.
    # Linux/macOS
    chmod +x namecheap-dns
    sudo mv namecheap-dns /usr/local/bin/
-   
+
    # Windows
    # Add the directory containing namecheap-dns.exe to your PATH
    ```

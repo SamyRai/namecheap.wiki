@@ -179,7 +179,7 @@ namecheap-dns dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
 # List only A records
 namecheap-dns dns list example.com | grep "A "
 
-# List only MX records  
+# List only MX records
 namecheap-dns dns list example.com | grep "MX "
 
 # List records for specific host

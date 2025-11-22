@@ -5,6 +5,7 @@
 - [[Configuration]]
 - [[Usage]]
 - [[Plugins]]
+- [[Plugin-Development]]
 
 ## Support
 - [[Troubleshooting]]
