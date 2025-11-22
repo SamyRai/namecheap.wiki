@@ -1,14 +1,20 @@
 # Troubleshooting
 
-## Common Issues and Solutions
+> **Solve common issues and get help**
+
+---
+
+## 🔍 Common Issues and Solutions
 
 ### Configuration Issues
 
-#### "No config file found"
+<details>
+<summary><strong>"No config file found"</strong></summary>
 
 **Problem:** The tool cannot find your configuration file.
 
 **Solution:**
+
 ```bash
 # Create a new config file
 namecheap-dns config init
@@ -18,11 +24,20 @@ mkdir -p ~/.namecheap-dns.yaml
 # Edit the file with your credentials
 ```
 
-#### "Account not found"
+**Check:**
+- ✅ File exists at `~/.namecheap-dns.yaml` or `./configs/.namecheap-dns.yaml`
+- ✅ File has correct permissions (`chmod 600`)
+- ✅ File is readable
+
+</details>
+
+<details>
+<summary><strong>"Account not found"</strong></summary>
 
 **Problem:** The specified account doesn't exist.
 
 **Solution:**
+
 ```bash
 # List all available accounts
 namecheap-dns account list
@@ -32,29 +47,44 @@ namecheap-dns account list
 namecheap-dns account add <account-name>
 ```
 
+**Check:**
+- ✅ Account name is spelled correctly
+- ✅ Account exists in config file
+- ✅ Use `account list` to see all accounts
+
+</details>
+
 ### API Connection Issues
 
-#### "API connection failed"
+<details>
+<summary><strong>"API connection failed"</strong></summary>
 
 **Possible causes:**
-1. Incorrect API credentials
-2. IP address not whitelisted
-3. Using sandbox credentials in production
-4. Network connectivity issues
+
+| Cause | How to Check | Solution |
+|-------|--------------|----------|
+| ❌ Incorrect API credentials | `namecheap-dns account show` | Update credentials in Namecheap |
+| ❌ IP not whitelisted | `curl ifconfig.me` | Add IP to Namecheap whitelist |
+| ❌ Sandbox in production | `namecheap-dns account show \| grep sandbox` | Set `use_sandbox: false` |
+| ❌ Network issues | `ping api.namecheap.com` | Check internet connection |
 
 **Solutions:**
+
 ```bash
-# Verify your account configuration
+# 1. Verify your account configuration
 namecheap-dns account show
 
-# Check if using sandbox mode
+# 2. Check if using sandbox mode
 namecheap-dns account show | grep sandbox
 
-# Verify your IP address
+# 3. Verify your IP address
 curl ifconfig.me
 
-# Update IP in Namecheap API settings if changed
+# 4. Update IP in Namecheap API settings if changed
+# Go to: Profile → Tools → API Access → Whitelist IP
 ```
+
+</details>
 
 #### "Invalid API key"
 

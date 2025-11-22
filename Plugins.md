@@ -1,36 +1,76 @@
 # Plugins
 
-Namecheap DNS Manager features a plugin system that allows you to extend functionality for specific use cases.
+> **Extend Namecheap DNS Manager with custom functionality**
 
-## Built-in Plugins
+Namecheap DNS Manager features a **plugin system** that allows you to extend functionality for specific use cases.
+
+---
+
+## 🔌 Built-in Plugins
 
 ### Migadu Email Hosting
 
-The Migadu plugin helps you set up DNS records for Migadu email hosting.
+The **Migadu** plugin helps you set up DNS records for Migadu email hosting.
 
-**Commands:**
-- `namecheap-dns migadu setup <domain>` - Set up all required DNS records
-- `namecheap-dns migadu verify <domain>` - Verify DNS records are correct
-- `namecheap-dns migadu remove <domain>` - Remove Migadu DNS records
+#### Commands
 
-**Example:**
+| Command | Description | Example |
+|---------|-------------|---------|
+| `migadu setup <domain>` | Set up all required DNS records | `namecheap-dns migadu setup example.com` |
+| `migadu verify <domain>` | Verify DNS records are correct | `namecheap-dns migadu verify example.com` |
+| `migadu remove <domain>` | Remove Migadu DNS records | `namecheap-dns migadu remove example.com` |
+
+#### Example Workflow
+
+<details>
+<summary><strong>Complete Migadu setup example</strong></summary>
+
 ```bash
-# Setup with dry-run first
+# 1. Preview changes (dry-run)
 namecheap-dns migadu setup example.com --dry-run
 
-# Apply changes
+# Output:
+# 🔍 Dry-run mode: Previewing changes...
+# Would add: MX record @ -> mx.migadu.com (priority: 10)
+# Would add: TXT record @ -> "v=spf1 include:spf.migadu.com ~all"
+# Would add: CNAME record autoconfig -> autoconfig.migadu.com
+# ...
+
+# 2. Apply changes
 namecheap-dns migadu setup example.com
 
-# Verify setup
+# Output:
+# ✅ Successfully set up Migadu DNS records for example.com
+# ✅ Added MX record
+# ✅ Added SPF record
+# ✅ Added DKIM records
+# ✅ Added DMARC record
+# ✅ Added autoconfig records
+
+# 3. Verify setup
 namecheap-dns migadu verify example.com
+
+# Output:
+# ✅ All Migadu DNS records are correctly configured
 ```
 
-## Plugin Management
+</details>
 
-### List Plugins
+---
+
+## 📋 Plugin Management
+
+### List All Plugins
 
 ```bash
 namecheap-dns plugin list
+```
+
+**Example Output:**
+```
+Available Plugins:
+📦 migadu (v1.0.0)
+   Migadu email hosting setup and management
 ```
 
 ### Get Plugin Information
@@ -39,10 +79,10 @@ namecheap-dns plugin list
 namecheap-dns plugin info migadu
 ```
 
-Output includes:
-- Plugin name and version
-- Description
-- Available commands
+**Output includes:**
+- ✅ Plugin name and version
+- ✅ Description
+- ✅ Available commands with details
 
 ## Creating Custom Plugins
 

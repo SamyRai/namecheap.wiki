@@ -1,34 +1,41 @@
 # Contributing
 
-Thank you for your interest in contributing to Namecheap DNS Manager!
+> **Thank you for your interest in contributing to Namecheap DNS Manager!** 🎉
 
-## Getting Started
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Go 1.22 or later
-- Git
-- A GitHub account
+| Requirement | Version | Notes |
+|------------|---------|-------|
+| **Go** | 1.22+ | [Download](https://go.dev/dl/) |
+| **Git** | Latest | [Download](https://git-scm.com/downloads) |
+| **GitHub Account** | - | For forking and PRs |
 
 ### Development Setup
 
+<details>
+<summary><strong>Step-by-step setup instructions</strong></summary>
+
 ```bash
-# Fork and clone the repository
+# 1. Fork and clone the repository
 git clone https://github.com/YOUR_USERNAME/namecheap.git
 cd namecheap
 
-# Install dependencies
+# 2. Install dependencies
 go mod download
 
-# Install development tools
+# 3. Install development tools
 make dev-setup
 
-# Run tests
+# 4. Verify setup
 make test
-
-# Run linter
 make lint
 ```
+
+</details>
 
 ## Development Workflow
 
@@ -58,38 +65,35 @@ make lint
    git push origin feature/your-feature-name
    ```
 
-## Code Standards
+---
+
+## 📐 Code Standards
 
 ### Go Code Style
 
-- Follow [Effective Go](https://go.dev/doc/effective_go) guidelines
-- Use `gofmt` for formatting
-- Run `golangci-lint` before committing
+- ✅ Follow [Effective Go](https://go.dev/doc/effective_go) guidelines
+- ✅ Use `gofmt` for formatting
+- ✅ Run `golangci-lint` before committing
 
 ### Testing
 
-- Write tests for new features
-- Maintain or improve test coverage
-- Use `testify/suite` for test organization
+- ✅ Write tests for new features
+- ✅ Maintain or improve test coverage
+- ✅ Use `testify/suite` for test organization
 
 ### Commit Messages
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
-- `feat:` New feature
-- `fix:` Bug fix
-- `docs:` Documentation changes
-- `style:` Code style changes (formatting)
-- `refactor:` Code refactoring
-- `test:` Test changes
-- `chore:` Maintenance tasks
-
-Example:
-```
-feat: add support for SRV records
-fix: handle API timeout errors
-docs: update installation instructions
-```
+| Type | Description | Example |
+|------|-------------|---------|
+| `feat:` | New feature | `feat: add support for SRV records` |
+| `fix:` | Bug fix | `fix: handle API timeout errors` |
+| `docs:` | Documentation | `docs: update installation instructions` |
+| `style:` | Code style | `style: format code with gofmt` |
+| `refactor:` | Refactoring | `refactor: simplify config loading` |
+| `test:` | Tests | `test: add tests for DNS service` |
+| `chore:` | Maintenance | `chore: update dependencies` |
 
 ## Areas for Contribution
 
@@ -138,7 +142,8 @@ See [Plugins](Plugins) wiki page and:
 - [ ] Code follows project style
 - [ ] Tests added/updated
 - [ ] Documentation updated
-- [ ] Linter passes
+- [ ] Linter passes (`make lint`)
+- [ ] All tests pass (`make test`)
 - [ ] No breaking changes (or documented)
 
 ## Code Review
