@@ -167,7 +167,7 @@ func (p *MyEmailPlugin) setup(ctx *plugin.Context) error {
         return fmt.Errorf("failed to set DNS records: %w", err)
     }
 
-    ctx.Output.Printf("✅ Successfully set up email DNS records for %s\n", ctx.Domain)
+    ctx.Output.Printf("Successfully set up email DNS records for %s\n", ctx.Domain)
     return nil
 }
 
@@ -195,15 +195,15 @@ func (p *MyEmailPlugin) verify(ctx *plugin.Context) error {
     }
 
     if hasMX {
-        ctx.Output.Println("✅ MX record found")
+        ctx.Output.Println("MX record found")
     } else {
-        ctx.Output.Println("❌ MX record missing")
+        ctx.Output.Println("MX record missing")
     }
 
     if hasSPF {
-        ctx.Output.Println("✅ SPF record found")
+        ctx.Output.Println("SPF record found")
     } else {
-        ctx.Output.Println("❌ SPF record missing")
+        ctx.Output.Println("SPF record missing")
     }
 
     return nil

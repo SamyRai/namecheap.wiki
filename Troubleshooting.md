@@ -25,9 +25,9 @@ mkdir -p ~/.namecheap-dns.yaml
 ```
 
 **Check:**
-- ✅ File exists at `~/.namecheap-dns.yaml` or `./configs/.namecheap-dns.yaml`
-- ✅ File has correct permissions (`chmod 600`)
-- ✅ File is readable
+- File exists at `~/.namecheap-dns.yaml` or `./configs/.namecheap-dns.yaml`
+- File has correct permissions (`chmod 600`)
+- File is readable
 
 </details>
 
@@ -48,9 +48,9 @@ namecheap-dns account add <account-name>
 ```
 
 **Check:**
-- ✅ Account name is spelled correctly
-- ✅ Account exists in config file
-- ✅ Use `account list` to see all accounts
+- Account name is spelled correctly
+- Account exists in config file
+- Use `account list` to see all accounts
 
 </details>
 
@@ -63,10 +63,10 @@ namecheap-dns account add <account-name>
 
 | Cause | How to Check | Solution |
 |-------|--------------|----------|
-| ❌ Incorrect API credentials | `namecheap-dns account show` | Update credentials in Namecheap |
-| ❌ IP not whitelisted | `curl ifconfig.me` | Add IP to Namecheap whitelist |
-| ❌ Sandbox in production | `namecheap-dns account show \| grep sandbox` | Set `use_sandbox: false` |
-| ❌ Network issues | `ping api.namecheap.com` | Check internet connection |
+| Incorrect API credentials | `namecheap-dns account show` | Update credentials in Namecheap |
+| IP not whitelisted | `curl ifconfig.me` | Add IP to Namecheap whitelist |
+| Sandbox in production | `namecheap-dns account show \| grep sandbox` | Set `use_sandbox: false` |
+| Network issues | `ping api.namecheap.com` | Check internet connection |
 
 **Solutions:**
 

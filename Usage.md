@@ -117,7 +117,7 @@ demo.org                   2026-03-10   Yes         No
 | **NS** | Name server | `ns1.example.com` |
 | **SRV** | Service record | `_service._tcp.example.com` |
 
-> **💡 Tip:** Use `@` for root domain, not empty string. Example: `namecheap-dns dns add example.com @ A 192.0.2.1`
+> **Tip:** Use `@` for root domain, not empty string. Example: `namecheap-dns dns add example.com @ A 192.0.2.1`
 
 ## Examples
 
@@ -130,7 +130,7 @@ demo.org                   2026-03-10   Yes         No
 namecheap-dns dns add example.com www A 192.0.2.1
 
 # Output:
-# ✅ Successfully added A record: www.example.com -> 192.0.2.1
+# Successfully added A record: www.example.com -> 192.0.2.1
 ```
 
 </details>
@@ -142,7 +142,7 @@ namecheap-dns dns add example.com www A 192.0.2.1
 namecheap-dns dns add example.com @ MX mail.example.com 10
 
 # Output:
-# ✅ Successfully added MX record: @example.com -> mail.example.com (priority: 10)
+# Successfully added MX record: @example.com -> mail.example.com (priority: 10)
 ```
 
 > **Note:** MX records require a priority number (lower = higher priority)
@@ -156,7 +156,7 @@ namecheap-dns dns add example.com @ MX mail.example.com 10
 namecheap-dns dns add example.com www CNAME example.com
 
 # Output:
-# ✅ Successfully added CNAME record: www.example.com -> example.com
+# Successfully added CNAME record: www.example.com -> example.com
 ```
 
 </details>
@@ -168,7 +168,7 @@ namecheap-dns dns add example.com www CNAME example.com
 namecheap-dns dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
 
 # Output:
-# ✅ Successfully added TXT record: @example.com -> "v=spf1 include:_spf.example.com ~all"
+# Successfully added TXT record: @example.com -> "v=spf1 include:_spf.example.com ~all"
 ```
 
 </details>

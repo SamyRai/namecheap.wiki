@@ -4,7 +4,7 @@
 
 Namecheap DNS Manager supports **multiple accounts**, allowing you to manage domains across different Namecheap accounts from a single tool.
 
-> **💡 Tip:** You can switch between accounts easily or use a specific account for individual commands.
+> **Tip:** You can switch between accounts easily or use a specific account for individual commands.
 
 ---
 
@@ -14,9 +14,9 @@ The tool automatically detects configuration files in this **priority order**:
 
 | Priority | Location | Use Case |
 |----------|----------|----------|
-| **1** | `./configs/.namecheap-dns.yaml` | 🛠️ Development (project directory) |
-| **2** | `~/.namecheap-dns.yaml` | 🏠 Production (home directory) |
-| **3** | `--config /path/to/config.yaml` | 🎯 Custom location (via flag) |
+| **1** | `./configs/.namecheap-dns.yaml` | Development (project directory) |
+| **2** | `~/.namecheap-dns.yaml` | Production (home directory) |
+| **3** | `--config /path/to/config.yaml` | Custom location (via flag) |
 
 > **Note:** The first found config file is used. Project directory config takes precedence.
 
@@ -60,12 +60,12 @@ current_account: "default"
 
 | Field | Required | Description | Example |
 |-------|----------|-------------|---------|
-| `username` | ✅ Yes | Namecheap account username | `"myusername"` |
-| `api_user` | ✅ Yes | API username (may differ from username) | `"myapiuser"` |
-| `api_key` | ✅ Yes | API key from Namecheap | `"abc123..."` |
-| `client_ip` | ✅ Yes | Your public IP address | `"203.0.113.1"` |
-| `use_sandbox` | ❌ No | Use sandbox environment (default: `false`) | `true` or `false` |
-| `description` | ❌ No | Account description | `"My main account"` |
+| `username` | Yes | Namecheap account username | `"myusername"` |
+| `api_user` | Yes | API username (may differ from username) | `"myapiuser"` |
+| `api_key` | Yes | API key from Namecheap | `"abc123..."` |
+| `client_ip` | Yes | Your public IP address | `"203.0.113.1"` |
+| `use_sandbox` | No | Use sandbox environment (default: `false`) | `true` or `false` |
+| `description` | No | Account description | `"My main account"` |
 
 ## Getting Your API Credentials
 

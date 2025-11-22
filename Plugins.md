@@ -30,7 +30,7 @@ The **Migadu** plugin helps you set up DNS records for Migadu email hosting.
 namecheap-dns migadu setup example.com --dry-run
 
 # Output:
-# 🔍 Dry-run mode: Previewing changes...
+# Dry-run mode: Previewing changes...
 # Would add: MX record @ -> mx.migadu.com (priority: 10)
 # Would add: TXT record @ -> "v=spf1 include:spf.migadu.com ~all"
 # Would add: CNAME record autoconfig -> autoconfig.migadu.com
@@ -40,18 +40,18 @@ namecheap-dns migadu setup example.com --dry-run
 namecheap-dns migadu setup example.com
 
 # Output:
-# ✅ Successfully set up Migadu DNS records for example.com
-# ✅ Added MX record
-# ✅ Added SPF record
-# ✅ Added DKIM records
-# ✅ Added DMARC record
-# ✅ Added autoconfig records
+# Successfully set up Migadu DNS records for example.com
+# Added MX record
+# Added SPF record
+# Added DKIM records
+# Added DMARC record
+# Added autoconfig records
 
 # 3. Verify setup
 namecheap-dns migadu verify example.com
 
 # Output:
-# ✅ All Migadu DNS records are correctly configured
+# All Migadu DNS records are correctly configured
 ```
 
 </details>
@@ -69,7 +69,7 @@ namecheap-dns plugin list
 **Example Output:**
 ```
 Available Plugins:
-📦 migadu (v1.0.0)
+migadu (v1.0.0)
    Migadu email hosting setup and management
 ```
 

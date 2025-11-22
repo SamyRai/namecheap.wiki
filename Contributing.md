@@ -71,15 +71,15 @@ make lint
 
 ### Go Code Style
 
-- ✅ Follow [Effective Go](https://go.dev/doc/effective_go) guidelines
-- ✅ Use `gofmt` for formatting
-- ✅ Run `golangci-lint` before committing
+- Follow [Effective Go](https://go.dev/doc/effective_go) guidelines
+- Use `gofmt` for formatting
+- Run `golangci-lint` before committing
 
 ### Testing
 
-- ✅ Write tests for new features
-- ✅ Maintain or improve test coverage
-- ✅ Use `testify/suite` for test organization
+- Write tests for new features
+- Maintain or improve test coverage
+- Use `testify/suite` for test organization
 
 ### Commit Messages
 
