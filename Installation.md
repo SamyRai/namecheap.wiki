@@ -83,6 +83,7 @@ zonekit --version
 ```
 
 **Expected output:**
+
 ```
 zonekit version 0.1.0
 ```
@@ -116,4 +117,3 @@ make lint
 ```
 
 See [Contributing Guide](Contributing) for more details.
-

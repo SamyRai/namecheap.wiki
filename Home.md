@@ -106,4 +106,3 @@ zonekit domain list
 ```
 
 For more examples, see the [Usage Guide](Usage).
-

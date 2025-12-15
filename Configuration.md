@@ -111,17 +111,20 @@ zonekit account add personal
 ### Manual Setup
 
 1. Create the config file:
+
    ```bash
    zonekit config init
    ```
 
 2. Edit the config file:
+
    ```bash
    # Edit ~/.zonekit.yaml or ./configs/.zonekit.yaml
    vim ~/.zonekit.yaml
    ```
 
 3. Validate your configuration:
+
    ```bash
    zonekit config validate
    ```
@@ -186,6 +189,7 @@ accounts:
 ### "No config file found"
 
 Run:
+
 ```bash
 zonekit config init
 ```
@@ -193,6 +197,7 @@ zonekit config init
 ### "Account not found"
 
 Check available accounts:
+
 ```bash
 zonekit account list
 ```
@@ -208,4 +213,3 @@ zonekit account list
 ## Migration from Legacy Config
 
 If you have an existing single-account configuration, the tool will automatically migrate it to the new multi-account format. Your existing configuration will be preserved as the `default` account.
-
