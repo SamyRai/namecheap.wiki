@@ -1,54 +1,23 @@
-# ZoneKit Wiki
+# ZoneKit
 
-> **Welcome to the ZoneKit documentation wiki!**
-
-<div align="center">
+**A unified command-line interface for managing DNS zones and records across multiple providers.**
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)
 ![Status](https://img.shields.io/badge/status-pre--1.0.0-orange?style=flat-square)
 ![Go](https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=go)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-</div>
+> **Note:** This is a community-maintained project currently in active development (pre-1.0.0). Use in production at your own discretion.
 
----
+## Key Features
 
-## ⚠️ Important Notice
-
-> **Warning**
->
-> **This is an independent, community-maintained project.**
->
->
-> This tool is currently in active development and has **not reached version 1.0.0**. Use at your own risk and responsibility.
-
----
-
-## Documentation Index
-
-| Section | Description | Link |
-|---------|-------------|------|
-| **Installation** | Get started with installation | [Installation Guide →](Installation) |
-| **Configuration** | Set up accounts and credentials | [Configuration Guide →](Configuration) |
-| **Usage** | Learn how to use the tool | [Usage Guide →](Usage) |
-| **Plugins** | Extend functionality with plugins | [Plugins Documentation →](Plugins) |
-| **Troubleshooting** | Solve common issues | [Troubleshooting Guide →](Troubleshooting) |
-| **Contributing** | Contribute to the project | [Contributing Guide →](Contributing) |
-
-## What is ZoneKit?
-
-A command-line interface for managing DNS zones and records across multiple providers with **multi-account support**.
-
-### Key Features
-
-- **Multi-Provider Support**: Support for multiple DNS providers (Namecheap, Cloudflare, and more)
-- **Multi-Account Management**: Configure and switch between multiple provider accounts
-- **Domain Management**: List, check, and manage your domains
-- **DNS Management**: Create, update, and delete DNS records
-- **Bulk Operations**: Perform multiple DNS operations at once
-- **Account Switching**: Easy switching between different accounts
-- **Plugin System**: Extensible plugin architecture for custom functionality
-- **Secure Configuration**: API keys and credentials stored securely
+- **Multi-Provider Support** - Work with Namecheap, Cloudflare, and other DNS providers
+- **Multi-Account Management** - Configure and switch between multiple accounts seamlessly
+- **Domain Operations** - List, check availability, and manage domain settings
+- **DNS Management** - Full CRUD operations for DNS records with validation
+- **Bulk Operations** - Execute multiple DNS changes efficiently
+- **Plugin System** - Extensible architecture for custom functionality
+- **Secure by Default** - Encrypted storage with file permission controls
 
 ## Quick Start
 

@@ -1,49 +1,29 @@
 # Configuration
 
-## Overview
+ZoneKit supports multiple accounts, allowing you to manage domains across different DNS providers.
 
-ZoneKit supports **multiple accounts**, allowing you to manage domains across different DNS provider accounts from a single tool.
+## Configuration File
 
-> **Tip:** You can switch between accounts easily or use a specific account for individual commands.
+The tool searches for configuration files in this order:
 
----
+1. `./configs/.zonekit.yaml` - Project directory (development)
+2. `~/.zonekit.yaml` - Home directory (production)
+3. Custom path via `--config` flag
 
-## Configuration File Locations
+> The first file found is used. Project directory takes precedence.
 
-The tool automatically detects configuration files in this **priority order**:
-
-| Priority | Location | Use Case |
-|----------|----------|----------|
-| **1** | `./configs/.zonekit.yaml` | Development (project directory) |
-| **2** | `~/.zonekit.yaml` | Production (home directory) |
-| **3** | `--config /path/to/config.yaml` | Custom location (via flag) |
-
-> **Note:** The first found config file is used. Project directory config takes precedence.
-
-## Configuration File Structure
-
-<details>
-<summary><strong>View complete configuration example</strong></summary>
+## Configuration Structure
 
 ```yaml
 accounts:
   default:
-    provider: "namecheap"  # DNS provider: "namecheap", "cloudflare", etc.
-    username: "your-namecheap-username"
-    api_user: "your-api-username"
-    api_key: "your-api-key-here"
-    client_ip: "your.public.ip.address"
-    use_sandbox: false
-    description: "My main account"
-
-  work:
     provider: "namecheap"
-    username: "work-username"
-    api_user: "work-api-username"
-    api_key: "work-api-key"
+    username: "your-username"
+    api_user: "your-api-user"
+    api_key: "your-api-key"
     client_ip: "your.public.ip.address"
     use_sandbox: false
-    description: "Work account"
+    description: "Production account"
 
   sandbox:
     provider: "namecheap"
@@ -54,123 +34,88 @@ accounts:
     use_sandbox: true
     description: "Testing environment"
 
-  # Example: Cloudflare account (when Cloudflare provider is implemented)
-  # cloudflare:
-  #   provider: "cloudflare"
-  #   api_key: "your-cloudflare-api-key"
-  #   email: "your-email@example.com"
-  #   description: "Cloudflare account"
-
 current_account: "default"
 ```
 
-</details>
-
 ### Configuration Fields
 
-| Field | Required | Description | Example |
-|-------|----------|-------------|---------|
-| `provider` | No | DNS provider name (defaults to "namecheap") | `"namecheap"`, `"cloudflare"` |
-| `username` | Yes* | Provider account username | `"myusername"` |
-| `api_user` | Yes* | API username (may differ from username) | `"myapiuser"` |
-| `api_key` | Yes* | API key from provider | `"abc123..."` |
-| `client_ip` | Yes* | Your public IP address (required for Namecheap) | `"203.0.113.1"` |
-| `use_sandbox` | No | Use sandbox environment (default: `false`) | `true` or `false` |
-| `description` | No | Account description | `"My main account"` |
+| Field | Required | Description |
+|-------|----------|-------------|
+| `provider` | No | DNS provider name (default: "namecheap") |
+| `username` | Yes | Provider account username |
+| `api_user` | Yes | API username (may differ from username) |
+| `api_key` | Yes | API key from provider |
+| `client_ip` | Yes | Public IP address (whitelisted in provider) |
+| `use_sandbox` | No | Use sandbox environment (default: false) |
+| `description` | No | Account description |
 
-> **Note:** Fields marked with * are required for Namecheap provider. Other providers may have different required fields.
+> **Note:** Requirements vary by provider. The fields above are for Namecheap.## Getting API Credentials
 
-## Getting Your API Credentials
-
-### Namecheap Provider
+### Namecheap
 
 1. Log in to your Namecheap account
-2. Go to **Profile** → **Tools** → **API Access**
+2. Navigate to **Profile** → **Tools** → **API Access**
 3. Enable API access
-4. Note your:
-   - **API User**: Your API username
-   - **API Key**: Your API key
-   - **Whitelisted IP**: Your public IP address
+4. Note your API username, API key, and whitelist your public IP
 
 ### Other Providers
 
-Different DNS providers have different authentication methods. Refer to each provider's documentation for their specific API credential requirements.
+Refer to your provider's documentation for API credential setup.
 
-## Setting Up Your First Account
+## Setup
 
-### Interactive Setup
+### Interactive (Recommended)
 
 ```bash
-# Add an account interactively
+# Add account with prompts
 zonekit account add
 
-# Or add with a specific name
+# Or specify account name
 zonekit account add personal
 ```
 
-### Manual Setup
-
-1. Create the config file:
-
-   ```bash
-   zonekit config init
-   ```
-
-2. Edit the config file:
-
-   ```bash
-   # Edit ~/.zonekit.yaml or ./configs/.zonekit.yaml
-   vim ~/.zonekit.yaml
-   ```
-
-3. Validate your configuration:
-
-   ```bash
-   zonekit config validate
-   ```
-
-## Managing Multiple Accounts
-
-### List All Accounts
+### Manual
 
 ```bash
+# Initialize config file
+zonekit config init
+
+# Edit config file
+vim ~/.zonekit.yaml
+
+# Validate configuration
+zonekit config validate
+```
+
+## Account Management
+
+```bash
+# List accounts
 zonekit account list
-```
 
-### Switch Accounts
-
-```bash
+# Switch default account
 zonekit account switch work
-```
 
-### Use Specific Account for One Command
-
-```bash
+# Use specific account for one command
 zonekit --account work domain list
-```
 
-### Edit Account
-
-```bash
+# Edit account
 zonekit account edit work
-```
 
-### Remove Account
-
-```bash
+# Remove account
 zonekit account remove work
 ```
 
-## Security Best Practices
+## Security
 
-- **File Permissions**: Configuration files use `600` permissions (owner read/write only)
-- **API Keys**: Are masked in output (shows only first 4 and last 4 characters)
-- **Git Ignore**: Configuration files are excluded from git by default
-- **Sandbox Mode**: Use `use_sandbox: true` for testing
+- **File Permissions:** Config files use `600` (owner read/write only)
+- **API Keys:** Masked in output (shows first 4 and last 4 characters)
+- **Version Control:** Config files excluded from git by default
+- **Testing:** Use `use_sandbox: true` for sandbox environments
 
 ## Sandbox Environment
 
-For testing, you can use the provider's sandbox environment (currently supported for Namecheap):
+For testing with Namecheap sandbox:
 
 ```yaml
 accounts:
@@ -181,35 +126,32 @@ accounts:
     api_key: "sandbox-api-key"
     client_ip: "your.public.ip.address"
     use_sandbox: true
-    description: "Sandbox for testing"
+    description: "Sandbox testing"
 ```
 
-## Troubleshooting Configuration
+## Troubleshooting
 
-### "No config file found"
-
-Run:
+**No config file found:**
 
 ```bash
 zonekit config init
 ```
 
-### "Account not found"
-
-Check available accounts:
+**Account not found:**
 
 ```bash
 zonekit account list
 ```
 
-### API Connection Errors
+**API connection errors:**
 
-- Verify your API key is correct
-- Check that your client IP is whitelisted (for Namecheap provider)
-- Ensure you're not using sandbox credentials in production
-- Verify your IP hasn't changed (update if needed)
-- Confirm the `provider` field matches the provider you're trying to use
+- Verify API credentials are correct
+- Check client IP is whitelisted
+- Ensure not using sandbox credentials in production
+- Verify IP address hasn't changed
+- Confirm `provider` field matches intended provider
 
-## Migration from Legacy Config
+## Migration
 
-If you have an existing single-account configuration, the tool will automatically migrate it to the new multi-account format. Your existing configuration will be preserved as the `default` account.
+Existing single-account configurations are automatically migrated to the multi-account
+format. Your configuration will be preserved as the `default` account.

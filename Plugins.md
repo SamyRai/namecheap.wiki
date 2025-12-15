@@ -1,94 +1,47 @@
 # Plugins
 
-> **Extend ZoneKit with custom functionality**
+ZoneKit's plugin system allows you to extend functionality for specific use cases.
 
-ZoneKit features a **plugin system** that allows you to extend functionality for specific use cases.
-
----
-
-## Built-in Plugins
+## Available Plugins
 
 ### Migadu Email Hosting
 
-The **Migadu** plugin helps you set up DNS records for Migadu email hosting.
+Configure DNS records for Migadu email hosting.
 
-#### Commands
+**Commands:**
 
-| Command | Description | Example |
-|---------|-------------|---------|
-| `migadu setup <domain>` | Set up all required DNS records | `zonekit migadu setup example.com` |
-| `migadu verify <domain>` | Verify DNS records are correct | `zonekit migadu verify example.com` |
-| `migadu remove <domain>` | Remove Migadu DNS records | `zonekit migadu remove example.com` |
+| Command | Description |
+|---------|-------------|
+| `migadu setup <domain>` | Configure all required DNS records |
+| `migadu verify <domain>` | Verify DNS records are correct |
+| `migadu remove <domain>` | Remove Migadu DNS records |
 
-#### Example Workflow
-
-<details>
-<summary><strong>Complete Migadu setup example</strong></summary>
+**Example:**
 
 ```bash
-# 1. Preview changes (dry-run)
+# Preview changes
 zonekit migadu setup example.com --dry-run
 
-# Output:
-# Dry-run mode: Previewing changes...
-# Would add: MX record @ -> mx.migadu.com (priority: 10)
-# Would add: TXT record @ -> "v=spf1 include:spf.migadu.com ~all"
-# Would add: CNAME record autoconfig -> autoconfig.migadu.com
-# ...
-
-# 2. Apply changes
+# Apply changes
 zonekit migadu setup example.com
 
-# Output:
-# Successfully set up Migadu DNS records for example.com
-# Added MX record
-# Added SPF record
-# Added DKIM records
-# Added DMARC record
-# Added autoconfig records
-
-# 3. Verify setup
+# Verify
 zonekit migadu verify example.com
-
-# Output:
-# All Migadu DNS records are correctly configured
 ```
-
-</details>
-
----
 
 ## Plugin Management
 
-### List All Plugins
-
 ```bash
+# List plugins
 zonekit plugin list
-```
 
-**Example Output:**
-```
-Available Plugins:
-migadu (v1.0.0)
-   Migadu email hosting setup and management
-```
-
-### Get Plugin Information
-
-```bash
+# Get plugin details
 zonekit plugin info migadu
 ```
 
-**Output includes:**
-- Plugin name and version
-- Description
-- Available commands with details
+## Creating Plugins
 
-## Creating Custom Plugins
-
-Plugins are Go packages that implement the `plugin.Plugin` interface.
-
-### Plugin Interface
+Plugins are Go packages implementing the `plugin.Plugin` interface:
 
 ```go
 type Plugin interface {
@@ -99,42 +52,32 @@ type Plugin interface {
 }
 ```
 
-### Quick Start
+### Development Steps
 
-1. **Create plugin package**: `pkg/plugin/myplugin/`
-2. **Implement interface**: Implement all required methods
-3. **Register plugin**: Add to `cmd/root.go`
-4. **Test**: Use `zonekit plugin list` to verify
-
-### Key Components
-
-1. **Plugin Registration**: Plugins must be registered in `cmd/root.go`
-2. **Command Execution**: Commands receive a `Context` with DNS service access
-3. **Output Handling**: Use `ctx.Output` for user-facing messages
+1. Create plugin package in `pkg/plugin/<name>/`
+2. Implement the plugin interface
+3. Register in `cmd/root.go`
+4. Add tests
+5. Update documentation
 
 ### Best Practices
 
 - Validate all inputs
 - Support `--dry-run` flag
-- Check for existing records before modifying
+- Check existing records before modifications
 - Provide clear error messages
-- Use DNS constants from `pkg/dns` package
+- Use DNS constants from `pkg/dns`
 
----
+For detailed guidance, see [Plugin Development Guide](Plugin-Development).
 
-## Plugin Development
+## Contributing
 
-For detailed plugin development guide, see:
-
-**[Plugin Development Guide](Plugin-Development)** - Complete guide with examples
-
-## Contributing Plugins
-
-If you create a useful plugin, consider contributing it back to the project:
+To contribute a plugin:
 
 1. Fork the repository
-2. Create your plugin in `pkg/plugin/<plugin-name>/`
-3. Register it in `cmd/root.go`
+2. Create plugin in `pkg/plugin/<name>/`
+3. Register in `cmd/root.go`
 4. Add tests
-5. Submit a pull request
+5. Submit pull request
 
+See [Contributing Guide](Contributing) for more details.

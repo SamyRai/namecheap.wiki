@@ -2,109 +2,63 @@
 
 ## Prerequisites
 
-| Requirement | Version | Notes |
-|-------------|---------|-------|
-| **Go** | 1.22+ | Required for building from source |
-| **DNS Provider API** | - | API credentials for your DNS provider (Namecheap, Cloudflare, etc.) |
-| **Public IP** | - | Must be whitelisted (for Namecheap provider) |
+- **Go 1.22+** - Required for building from source
+- **DNS Provider Account** - Active account with API access enabled
+- **Public IP** - Whitelisted for API access (provider-specific requirement)
 
-> **Note:** For API setup instructions, see [Configuration Guide](Configuration).
-
----
+> See the [Configuration Guide](Configuration) for API credential setup.
 
 ## Installation Methods
 
-### Option 1: Build from Source ⭐ Recommended
-
-<details>
-<summary><strong>Click to expand installation steps</strong></summary>
-
-#### Step 1: Clone Repository
+### Build from Source (Recommended)
 
 ```bash
+# Clone repository
 git clone https://github.com/SamyRai/zonekit.git
 cd zonekit
-```
 
-#### Step 2: Build Binary
-
-```bash
-# Using Make (recommended)
+# Build
 make build
 
-# Or build directly
-go build -o zonekit ./main.go
+# Optional: Install to system
+make install  # Installs to $GOPATH/bin or $GOBIN
 ```
 
-#### Step 3: Install to System (Optional)
+### Download Pre-built Binaries
 
-```bash
-make install
-```
+1. Download the latest release: [github.com/SamyRai/zonekit/releases](https://github.com/SamyRai/zonekit/releases)
 
-This installs to `$GOPATH/bin` or `$GOBIN`.
+2. Extract for your platform:
+   - `zonekit-linux-amd64` - Linux
+   - `zonekit-darwin-amd64` - macOS Intel
+   - `zonekit-darwin-arm64` - macOS Apple Silicon
+   - `zonekit-windows-amd64.exe` - Windows
 
-</details>
-
-### Option 2: Download Pre-built Binaries
-
-<details>
-<summary><strong>Click to expand download instructions</strong></summary>
-
-1. **Download** the latest release from: [Releases](https://github.com/SamyRai/zonekit/releases)
-
-2. **Extract** the archive for your platform:
-   - `zonekit-linux-amd64` (Linux)
-   - `zonekit-darwin-amd64` (macOS Intel)
-   - `zonekit-darwin-arm64` (macOS Apple Silicon)
-   - `zonekit-windows-amd64.exe` (Windows)
-
-3. **Add to PATH:**
+3. Add to PATH:
 
    ```bash
    # Linux/macOS
    chmod +x zonekit
    sudo mv zonekit /usr/local/bin/
 
-   # Windows
-   # Add the directory containing zonekit.exe to your PATH
+   # Windows: Add directory to PATH environment variable
    ```
-
-</details>
-
----
 
 ## Verify Installation
 
-Run the version command to verify installation:
-
 ```bash
 zonekit --version
+# Expected: zonekit version 0.1.0
 ```
-
-**Expected output:**
-
-```
-zonekit version 0.1.0
-```
-
-> **Success!** If you see the version, installation is complete.
-
----
 
 ## Development Setup
 
-For contributors, additional setup is required:
+For contributors:
 
 ```bash
-# Install development tools
-make dev-setup
-
-# Run tests
-make test
-
-# Run linter
-make lint
+make dev-setup  # Install development tools
+make test       # Run tests
+make lint       # Run linter
 ```
 
-See [Contributing Guide](Contributing) for more details.
+See the [Contributing Guide](Contributing) for complete development instructions.

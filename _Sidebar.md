@@ -1,19 +1,23 @@
-[[Home]]
+## ZoneKit Wiki
 
-## Documentation
+**[Home](Home)**
 
-- [[Installation]]
-- [[Configuration]]
-- [[Usage]]
-- [[Plugins]]
-- [[Plugin-Development]]
+## Getting Started
+
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [Usage](Usage)
+
+## Features
+
+- [Plugins](Plugins)
 
 ## Support
 
-- [[Troubleshooting]]
-- [[Contributing]]
+- [Troubleshooting](Troubleshooting)
+- [Contributing](Contributing)
 
-## External Links
+## Links
 
 - [GitHub Repository](https://github.com/SamyRai/zonekit)
 - [Issues](https://github.com/SamyRai/zonekit/issues)

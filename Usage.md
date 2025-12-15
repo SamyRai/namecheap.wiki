@@ -1,239 +1,154 @@
 # Usage Guide
 
-## Table of Contents
+## Overview
 
-- [Account Management](#-account-management)
-- [Domain Management](#-domain-management)
-- [DNS Record Management](#-dns-record-management)
-- [DNS Record Types](#-dns-record-types)
-- [Examples](#-examples)
-- [Using Specific Accounts](#-using-specific-accounts)
-- [Plugins](#-plugins)
-- [Bulk Operations](#-bulk-operations)
-- [Getting Help](#-getting-help)
-- [Common Workflows](#-common-workflows)
-
----
+- [Account Management](#account-management)
+- [Domain Management](#domain-management)
+- [DNS Records](#dns-records)
+- [Plugins](#plugins)
+- [Common Workflows](#common-workflows)
 
 ## Account Management
 
-### Command Reference
+### Commands
 
-| Command | Description | Example |
-|---------|-------------|---------|
-| `account list` | List all configured accounts | `zonekit account list` |
-| `account add [name]` | Add new account (interactive) | `zonekit account add work` |
-| `account switch <name>` | Switch default account | `zonekit account switch work` |
-| `account show [name]` | Show account details | `zonekit account show` |
-| `account edit [name]` | Edit account (interactive) | `zonekit account edit work` |
-| `account remove <name>` | Remove account | `zonekit account remove work` |
+| Command | Description |
+|---------|-------------|
+| `account list` | List all configured accounts |
+| `account add [name]` | Add new account (interactive) |
+| `account switch <name>` | Switch default account |
+| `account show [name]` | Show account details (API keys masked) |
+| `account edit [name]` | Edit account interactively |
+| `account remove <name>` | Remove account |
 
 ### Examples
 
-<details>
-<summary><strong>View account management examples</strong></summary>
-
 ```bash
-# List all accounts
+# List accounts
 zonekit account list
-# Output:
-#   default (current)
-#   work
-#   personal
 
-# Add new account interactively
+# Add account
 zonekit account add work
-# Prompts for: username, API user, API key, client IP, sandbox mode, description
 
-# Switch default account
+# Switch account
 zonekit account switch work
-# Now 'work' is the default account
 
-# Show current account details (API keys are masked)
+# Show account details
 zonekit account show
-# Output:
-#   Account: work
-#   Username: workuser
-#   API User: workapiuser
-#   API Key: abcd***xyz
-#   Client IP: 203.0.113.1
-#   Sandbox: false
-```
+```## Domain Management
 
-</details>
+### Commands
 
-## Domain Management
+| Command | Description |
+|---------|-------------|
+| `domain list` | List all domains |
+| `domain info <domain>` | Get domain details |
+| `domain check <domain>` | Check domain availability |
+| `domain renew <domain> [years]` | Renew domain registration |
+| `domain nameservers get <domain>` | Get current nameservers |
+| `domain nameservers set <domain> <ns1> [ns2...]` | Set custom nameservers |
+| `domain nameservers default <domain>` | Reset to provider defaults |
 
-### Command Reference
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `domain list` | List all domains | `zonekit domain list` |
-| `domain info <domain>` | Get domain details | `zonekit domain info example.com` |
-| `domain check <domain>` | Check availability | `zonekit domain check example.com` |
-| `domain renew <domain> [years]` | Renew domain | `zonekit domain renew example.com 1` |
-| `domain nameservers get <domain>` | Get nameservers | `zonekit domain nameservers get example.com` |
-| `domain nameservers set <domain> <ns1> [ns2]...` | Set nameservers | `zonekit domain nameservers set example.com ns1.example.com ns2.example.com` |
-| `domain nameservers default <domain>` | Reset to default | `zonekit domain nameservers default example.com` |
-
-### Domain List Output
+### Examples
 
 ```bash
-$ zonekit domain list
+# List domains
+zonekit domain list
 
-Domain                    Expires        Auto-Renew  Premium
-────────────────────────────────────────────────────────────
-example.com               2026-01-15   Yes         No
-test.com                   2025-12-20   No          Yes
-demo.org                   2026-03-10   Yes         No
-```
+# Check availability
+zonekit domain check example.com
 
-## DNS Record Management
+# Get domain info
+zonekit domain info example.com
 
-### Command Reference
+# Set nameservers
+zonekit domain nameservers set example.com ns1.provider.com ns2.provider.com
+```## DNS Records
 
-| Command | Description | Example |
-|---------|-------------|---------|
-| `dns list <domain>` | List all DNS records | `zonekit dns list example.com` |
-| `dns add <domain> <host> <type> <value> [ttl]` | Add DNS record | `zonekit dns add example.com www A 192.0.2.1` |
-| `dns update <domain> <host> <type> <value> [ttl]` | Update DNS record | `zonekit dns update example.com www A 192.0.2.2` |
-| `dns delete <domain> <host> <type>` | Delete DNS record | `zonekit dns delete example.com www A` |
-| `dns clear <domain>` | Clear all records | `zonekit dns clear example.com` |
-| `dns bulk <domain> <file>` | Bulk operations | `zonekit dns bulk example.com ops.yaml` |
-| `dns import <domain> <file>` | Import zone file | `zonekit dns import example.com zone.txt` |
-| `dns export <domain> [file]` | Export zone file | `zonekit dns export example.com` |
+### Commands
 
----
+| Command | Description |
+|---------|-------------|
+| `dns list <domain>` | List all DNS records |
+| `dns add <domain> <host> <type> <value> [ttl]` | Add DNS record |
+| `dns update <domain> <host> <type> <value> [ttl]` | Update DNS record |
+| `dns delete <domain> <host> <type>` | Delete DNS record |
+| `dns clear <domain>` | Clear all records |
+| `dns bulk <domain> <file>` | Bulk operations from file |
+| `dns import <domain> <file>` | Import zone file |
+| `dns export <domain> [file]` | Export to zone file |
 
-## DNS Record Types
+### Record Types
 
 | Type | Description | Example Value |
 |------|-------------|---------------|
-| **A** | IPv4 address | `192.0.2.1` |
-| **AAAA** | IPv6 address | `2001:db8::1` |
-| **CNAME** | Canonical name | `www.example.com` |
-| **MX** | Mail exchange | `mail.example.com` (priority: 10) |
-| **TXT** | Text record | `"v=spf1 include:_spf.example.com ~all"` |
-| **NS** | Name server | `ns1.example.com` |
-| **SRV** | Service record | `_service._tcp.example.com` |
+| A | IPv4 address | `192.0.2.1` |
+| AAAA | IPv6 address | `2001:db8::1` |
+| CNAME | Canonical name | `www.example.com` |
+| MX | Mail exchange | `mail.example.com` (with priority) |
+| TXT | Text record | `"v=spf1 include:_spf.example.com ~all"` |
+| NS | Name server | `ns1.example.com` |
+| SRV | Service record | `_service._tcp.example.com` |
 
-> **Tip:** Use `@` for root domain, not empty string. Example: `zonekit dns add example.com @ A 192.0.2.1`
+> **Tip:** Use `@` for root domain records.
 
-## Examples
-
-### Basic DNS Operations
-
-<details>
-<summary><strong>Add an A Record</strong></summary>
+### Examples
 
 ```bash
+# Add A record
 zonekit dns add example.com www A 192.0.2.1
 
-# Output:
-# Successfully added A record: www.example.com -> 192.0.2.1
-```
-
-</details>
-
-<details>
-<summary><strong>Add an MX Record</strong></summary>
-
-```bash
+# Add MX record with priority
 zonekit dns add example.com @ MX mail.example.com 10
 
-# Output:
-# Successfully added MX record: @example.com -> mail.example.com (priority: 10)
-```
+# Add CNAME
+zonekit dns add example.com blog CNAME example.com
 
-> **Note:** MX records require a priority number (lower = higher priority)
-
-</details>
-
-<details>
-<summary><strong>Add a CNAME Record</strong></summary>
-
-```bash
-zonekit dns add example.com www CNAME example.com
-
-# Output:
-# Successfully added CNAME record: www.example.com -> example.com
-```
-
-</details>
-
-<details>
-<summary><strong>Add a TXT Record (SPF)</strong></summary>
-
-```bash
+# Add TXT (SPF)
 zonekit dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
 
-# Output:
-# Successfully added TXT record: @example.com -> "v=spf1 include:_spf.example.com ~all"
-```
+# Update record
+zonekit dns update example.com www A 192.0.2.2
 
-</details>
+# Delete record
+zonekit dns delete example.com www A
 
-### Filtering Records
-
-```bash
-# List only A records
-zonekit dns list example.com | grep "A "
-
-# List only MX records
-zonekit dns list example.com | grep "MX "
-
-# List records for specific host
-zonekit dns list example.com | grep "www"
-```
-
-## Using Specific Accounts
-
-### Switch Account Permanently
+# List records
+zonekit dns list example.com
+```### Using Different Accounts
 
 ```bash
+# Switch default account
 zonekit account switch work
 zonekit domain list  # Uses 'work' account
-```
 
-### Use Account for Single Command
-
-```bash
-zonekit --account work domain list
-zonekit --account personal dns list example.com
+# Use specific account for one command
+zonekit --account personal domain list
 ```
 
 ## Plugins
 
-### List Available Plugins
-
 ```bash
+# List available plugins
 zonekit plugin list
-```
 
-### Plugin Information
+# Get plugin info
+zonekit plugin info migadu
 
-```bash
-zonekit plugin info <plugin-name>
-```
-
-### Using Plugins
-
-```bash
-# Migadu email hosting setup
+# Use plugin (example: Migadu email)
 zonekit migadu setup example.com
-
-# Verify Migadu setup
 zonekit migadu verify example.com
-
-# Remove Migadu records
 zonekit migadu remove example.com
+
+# Preview changes first
+zonekit migadu setup example.com --dry-run
 ```
 
-## Bulk Operations
+See [Plugins](Plugins) for detailed documentation.
 
-### Bulk DNS Updates
+### Bulk Operations
 
-Create a file with operations:
+Create `operations.yaml`:
 
 ```yaml
 operations:
@@ -246,82 +161,71 @@ operations:
     host: mail
     type: A
     value: 192.0.2.2
-    ttl: 3600
   - action: delete
     host: old
     type: A
 ```
 
-Run:
+Execute:
+
 ```bash
 zonekit dns bulk example.com operations.yaml
 ```
 
-## Dry Run Mode
+## Common Workflows
 
-Some commands support `--dry-run` to preview changes:
+### Setup New Domain
 
 ```bash
+# Check availability
+zonekit domain check newdomain.com
+
+# List existing records
+zonekit dns list newdomain.com
+
+# Add required records
+zonekit dns add newdomain.com @ A 192.0.2.1
+zonekit dns add newdomain.com www CNAME newdomain.com
+zonekit dns add newdomain.com @ MX mail.newdomain.com 10
+
+# Verify
+zonekit dns list newdomain.com
+```
+
+### Configure Email Hosting
+
+```bash
+# Preview changes
 zonekit migadu setup example.com --dry-run
+
+# Apply changes
+zonekit migadu setup example.com
+
+# Verify setup
+zonekit migadu verify example.com
+```
+
+### Manage Multiple Accounts
+
+```bash
+# Add accounts
+zonekit account add personal
+zonekit account add work
+
+# Use different accounts
+zonekit --account personal domain list
+zonekit --account work domain list
+
+# Switch default
+zonekit account switch work
 ```
 
 ## Getting Help
 
 ```bash
-# General help
-zonekit help
-
-# Command-specific help
-zonekit account --help
-zonekit domain --help
-zonekit dns --help
-zonekit plugin --help
+zonekit help                # General help
+zonekit account --help      # Account commands
+zonekit domain --help       # Domain commands
+zonekit dns --help          # DNS commands
+zonekit plugin --help       # Plugin commands
 ```
-
-## Common Workflows
-
-### Setting Up a New Domain
-
-```bash
-# 1. Check domain
-zonekit domain check newdomain.com
-
-# 2. List current DNS records
-zonekit dns list newdomain.com
-
-# 3. Add required records
-zonekit dns add newdomain.com @ A 192.0.2.1
-zonekit dns add newdomain.com www CNAME newdomain.com
-
-# 4. Verify setup
-zonekit dns list newdomain.com
-```
-
-### Migrating Email Hosting (Migadu)
-
-```bash
-# 1. Setup Migadu DNS records
-zonekit migadu setup example.com --dry-run
-
-# 2. Review changes, then apply
-zonekit migadu setup example.com
-
-# 3. Verify setup
-zonekit migadu verify example.com
-```
-
-### Managing Multiple Accounts
-
-```bash
-# 1. Add accounts
-zonekit account add personal
-zonekit account add work
-
-# 2. List domains from different accounts
-zonekit --account personal domain list
-zonekit --account work domain list
-
-# 3. Switch default account
-zonekit account switch work
-```
-
