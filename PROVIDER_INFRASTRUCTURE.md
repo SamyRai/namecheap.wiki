@@ -245,13 +245,6 @@ Validates and builds:
 4. **Flexible**: Supports both REST and custom providers
 5. **Maintainable**: Clear separation of concerns
 
-## Next Steps
-
-1. ✅ Infrastructure complete
-2. ⏳ Add Cloudflare provider using this infrastructure
-3. ⏳ Add tests for generic components
-4. ⏳ Add more providers (AWS Route 53, GoDaddy, etc.)
-
 ## Example: Complete Provider Addition
 
 See `pkg/dns/provider/cloudflare/config.yaml.example` for a complete example configuration.

@@ -19,7 +19,6 @@
 >
 > **This is an independent, community-maintained project.**
 >
-> **Current Status: Pre-1.0.0 Release (v0.1.0)**
 >
 > This tool is currently in active development and has **not reached version 1.0.0**. Use at your own risk and responsibility.
 

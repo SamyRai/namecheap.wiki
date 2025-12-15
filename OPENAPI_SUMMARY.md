@@ -81,14 +81,6 @@ components:
 ✅ **Auto-Discovery Integration** - Works with existing auto-discovery
 ✅ **Fallback Support** - Falls back to manual config if no spec
 
-## Next Steps
-
-1. **Test with Real Specs** - Try with actual provider OpenAPI specs
-2. **Improve Mapping** - Better heuristics for endpoint/field mapping
-3. **Spec Validation** - Validate OpenAPI specs
-4. **Auto-Download** - Option to fetch specs from URLs
-5. **Override Support** - Allow manual config to override OpenAPI values
-
 ## Usage
 
 Just drop an OpenAPI spec file in the provider directory:

@@ -168,12 +168,3 @@ paths:
 | AWS Route 53 | ❌ No | Manual config | - | AWS-specific format |
 | Google Cloud DNS | ❌ No | Manual config | - | gRPC primary |
 
-## Next Steps
-
-1. ✅ Download Cloudflare spec
-2. ⏳ Extract DNS-only paths (optional, for smaller file)
-3. ⏳ Test auto-discovery with Cloudflare spec
-4. ⏳ Research and download DNSimple spec
-5. ⏳ Create custom specs for providers without official ones
-6. ⏳ Document update process
-

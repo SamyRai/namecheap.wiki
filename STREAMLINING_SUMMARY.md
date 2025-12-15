@@ -36,8 +36,6 @@
 - ✅ Updated comments to reflect OpenAPI-only
 - ✅ Cleaned up unused imports
 
-## Results
-
 ### File Sizes
 
 | Provider | OpenAPI Spec Size | Lines |

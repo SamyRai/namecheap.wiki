@@ -35,8 +35,6 @@ pkg/dns/provider/cloudflare/
 └── config.yaml           ← Fallback: Manual config
 ```
 
-## Implementation Plan
-
 ### Phase 1: OpenAPI Parser
 
 1. Add OpenAPI parser library (e.g., `github.com/getkin/kin-openapi`)

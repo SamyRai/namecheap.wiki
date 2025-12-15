@@ -9,8 +9,6 @@ We've transitioned to an **OpenAPI-only approach** for all REST-based DNS provid
 - ✅ **Standardized format** - All providers use the same OpenAPI format
 - ✅ **Easy updates** - Update OpenAPI spec, config regenerates automatically
 
-## Current Status
-
 ### ✅ Providers with OpenAPI Specs
 
 | Provider | Spec Location | Source | Status |
@@ -131,12 +129,4 @@ For a provider to work with auto-discovery:
 - Source: Created from API documentation
 - Size: ~5KB (DNS endpoints only)
 - Status: Custom, based on official docs
-
-## Next Steps
-
-1. ✅ Create OpenAPI specs for all REST providers - **DONE**
-2. ⏳ Test auto-discovery with all providers
-3. ⏳ Remove old `config.yaml` files (optional, for cleanup)
-4. ⏳ Document OpenAPI spec creation process
-5. ⏳ Add validation for OpenAPI specs
 

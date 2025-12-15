@@ -72,8 +72,6 @@ Namecheap DNS operations:
 | SDK | Generic HTTP client | Namecheap SDK |
 | Format | JSON | XML |
 
-## Future Considerations
-
 ### Could We Create an OpenAPI Spec?
 
 Technically possible but not practical:

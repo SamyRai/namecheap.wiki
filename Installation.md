@@ -92,15 +92,6 @@ zonekit version 0.1.0
 
 ---
 
-## Next Steps
-
-After installation, proceed to:
-
-1. **[Configuration Guide](Configuration)** - Set up your DNS provider accounts
-2. **[Usage Guide](Usage)** - Learn how to use the tool
-
----
-
 ## Development Setup
 
 For contributors, additional setup is required:
