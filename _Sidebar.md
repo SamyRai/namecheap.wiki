@@ -12,7 +12,7 @@
 - [[Contributing]]
 
 ## External Links
-- [GitHub Repository](https://github.com/SamyRai/namecheap)
-- [Issues](https://github.com/SamyRai/namecheap/issues)
-- [Releases](https://github.com/SamyRai/namecheap/releases)
+- [GitHub Repository](https://github.com/SamyRai/zonekit)
+- [Issues](https://github.com/SamyRai/zonekit/issues)
+- [Releases](https://github.com/SamyRai/zonekit/releases)
 

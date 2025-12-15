@@ -1,8 +1,8 @@
 # Plugins
 
-> **Extend Namecheap DNS Manager with custom functionality**
+> **Extend ZoneKit with custom functionality**
 
-Namecheap DNS Manager features a **plugin system** that allows you to extend functionality for specific use cases.
+ZoneKit features a **plugin system** that allows you to extend functionality for specific use cases.
 
 ---
 
@@ -16,9 +16,9 @@ The **Migadu** plugin helps you set up DNS records for Migadu email hosting.
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `migadu setup <domain>` | Set up all required DNS records | `namecheap-dns migadu setup example.com` |
-| `migadu verify <domain>` | Verify DNS records are correct | `namecheap-dns migadu verify example.com` |
-| `migadu remove <domain>` | Remove Migadu DNS records | `namecheap-dns migadu remove example.com` |
+| `migadu setup <domain>` | Set up all required DNS records | `zonekit migadu setup example.com` |
+| `migadu verify <domain>` | Verify DNS records are correct | `zonekit migadu verify example.com` |
+| `migadu remove <domain>` | Remove Migadu DNS records | `zonekit migadu remove example.com` |
 
 #### Example Workflow
 
@@ -27,7 +27,7 @@ The **Migadu** plugin helps you set up DNS records for Migadu email hosting.
 
 ```bash
 # 1. Preview changes (dry-run)
-namecheap-dns migadu setup example.com --dry-run
+zonekit migadu setup example.com --dry-run
 
 # Output:
 # Dry-run mode: Previewing changes...
@@ -37,7 +37,7 @@ namecheap-dns migadu setup example.com --dry-run
 # ...
 
 # 2. Apply changes
-namecheap-dns migadu setup example.com
+zonekit migadu setup example.com
 
 # Output:
 # Successfully set up Migadu DNS records for example.com
@@ -48,7 +48,7 @@ namecheap-dns migadu setup example.com
 # Added autoconfig records
 
 # 3. Verify setup
-namecheap-dns migadu verify example.com
+zonekit migadu verify example.com
 
 # Output:
 # All Migadu DNS records are correctly configured
@@ -63,7 +63,7 @@ namecheap-dns migadu verify example.com
 ### List All Plugins
 
 ```bash
-namecheap-dns plugin list
+zonekit plugin list
 ```
 
 **Example Output:**
@@ -76,7 +76,7 @@ migadu (v1.0.0)
 ### Get Plugin Information
 
 ```bash
-namecheap-dns plugin info migadu
+zonekit plugin info migadu
 ```
 
 **Output includes:**
@@ -104,7 +104,7 @@ type Plugin interface {
 1. **Create plugin package**: `pkg/plugin/myplugin/`
 2. **Implement interface**: Implement all required methods
 3. **Register plugin**: Add to `cmd/root.go`
-4. **Test**: Use `namecheap-dns plugin list` to verify
+4. **Test**: Use `zonekit plugin list` to verify
 
 ### Key Components
 

@@ -1,6 +1,6 @@
-# Namecheap DNS Manager Wiki
+# ZoneKit Wiki
 
-> **Welcome to the Namecheap DNS Manager documentation wiki!**
+> **Welcome to the ZoneKit documentation wiki!**
 
 <div align="center">
 
@@ -17,7 +17,7 @@
 
 > **Warning**
 >
-> **This is NOT an official Namecheap tool.** This is an independent, community-maintained project.
+> **This is an independent, community-maintained project.**
 >
 > **Current Status: Pre-1.0.0 Release (v0.1.0)**
 >
@@ -36,13 +36,14 @@
 | **Troubleshooting** | Solve common issues | [Troubleshooting Guide →](Troubleshooting) |
 | **Contributing** | Contribute to the project | [Contributing Guide →](Contributing) |
 
-## What is Namecheap DNS Manager?
+## What is ZoneKit?
 
-A command-line interface for managing Namecheap domains and DNS records with **multi-account support**.
+A command-line interface for managing DNS zones and records across multiple providers with **multi-account support**.
 
 ### Key Features
 
-- **Multi-Account Management**: Configure and switch between multiple Namecheap accounts
+- **Multi-Provider Support**: Support for multiple DNS providers (Namecheap, Cloudflare, and more)
+- **Multi-Account Management**: Configure and switch between multiple provider accounts
 - **Domain Management**: List, check, and manage your domains
 - **DNS Management**: Create, update, and delete DNS records
 - **Bulk Operations**: Perform multiple DNS operations at once
@@ -55,15 +56,15 @@ A command-line interface for managing Namecheap domains and DNS records with **m
 > **Get up and running in 3 steps:**
 
 1. **[Install the tool](Installation)** - Build from source or download binaries
-2. **[Configure your accounts](Configuration)** - Set up your Namecheap API credentials
+2. **[Configure your accounts](Configuration)** - Set up your DNS provider API credentials
 3. **[Start using it](Usage)** - Manage your domains and DNS records
 
 ```bash
 # Quick install and setup
-git clone https://github.com/SamyRai/namecheap.git
-cd namecheap
+git clone https://github.com/SamyRai/zonekit.git
+cd zonekit
 make build
-./build/namecheap-dns account add
+./build/zonekit account add
 ```
 
 ---
@@ -72,11 +73,11 @@ make build
 
 | Resource | Link |
 |----------|------|
-| **Repository** | [github.com/SamyRai/namecheap](https://github.com/SamyRai/namecheap) |
-| **Issues** | [Report Issues](https://github.com/SamyRai/namecheap/issues) |
-| **Releases** | [View Releases](https://github.com/SamyRai/namecheap/releases) |
-| **License** | [MIT License](https://github.com/SamyRai/namecheap/blob/master/LICENSE) |
-| **Versioning** | [VERSIONING.md](https://github.com/SamyRai/namecheap/blob/master/VERSIONING.md) |
+| **Repository** | [github.com/SamyRai/zonekit](https://github.com/SamyRai/zonekit) |
+| **Issues** | [Report Issues](https://github.com/SamyRai/zonekit/issues) |
+| **Releases** | [View Releases](https://github.com/SamyRai/zonekit/releases) |
+| **License** | [MIT License](https://github.com/SamyRai/zonekit/blob/master/LICENSE) |
+| **Versioning** | [VERSIONING.md](https://github.com/SamyRai/zonekit/blob/master/VERSIONING.md) |
 
 ---
 
@@ -86,7 +87,7 @@ make build
 |---------|--------|--------------|
 | **0.1.0** | Pre-release | 2025-11-22 |
 
-> **Note:** For detailed version management, see [VERSIONING.md](https://github.com/SamyRai/namecheap/blob/master/VERSIONING.md) in the main repository.
+> **Note:** For detailed version management, see [VERSIONING.md](https://github.com/SamyRai/zonekit/blob/master/VERSIONING.md) in the main repository.
 
 ---
 
@@ -94,14 +95,14 @@ make build
 
 ```bash
 # List all domains
-namecheap-dns domain list
+zonekit domain list
 
 # Add a DNS record
-namecheap-dns dns add example.com www A 192.0.2.1
+zonekit dns add example.com www A 192.0.2.1
 
 # Switch between accounts
-namecheap-dns account switch work
-namecheap-dns domain list
+zonekit account switch work
+zonekit domain list
 ```
 
 For more examples, see the [Usage Guide](Usage).

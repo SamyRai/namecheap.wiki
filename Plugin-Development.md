@@ -1,12 +1,12 @@
 # Plugin Development Guide
 
-> **Create custom plugins to extend Namecheap DNS Manager functionality**
+> **Create custom plugins to extend ZoneKit functionality**
 
 ---
 
 ## Overview
 
-The plugin system allows you to extend the functionality of Namecheap DNS Manager with custom integrations for email providers, DNS services, or any other use case.
+The plugin system allows you to extend the functionality of ZoneKit with custom integrations for email providers, DNS services, or any other use case.
 
 ---
 
@@ -58,8 +58,8 @@ package myemail
 
 import (
     "fmt"
-    "namecheap-dns-manager/pkg/dns"
-    "namecheap-dns-manager/pkg/plugin"
+    "zonekit-manager/pkg/dns"
+    "zonekit-manager/pkg/plugin"
 )
 
 const (
@@ -216,7 +216,7 @@ In `cmd/root.go`, add your plugin registration:
 
 ```go
 import (
-    "namecheap-dns-manager/pkg/plugin/myemail"
+    "zonekit-manager/pkg/plugin/myemail"
 )
 
 func initPlugins() {
@@ -232,19 +232,19 @@ func initPlugins() {
 
 ```bash
 # List plugins
-namecheap-dns plugin list
+zonekit plugin list
 
 # Get plugin info
-namecheap-dns plugin info myemail
+zonekit plugin info myemail
 
 # Setup email
-namecheap-dns plugin myemail setup example.com
+zonekit plugin myemail setup example.com
 
 # Verify setup
-namecheap-dns plugin myemail verify example.com
+zonekit plugin myemail verify example.com
 
 # Dry run
-namecheap-dns plugin myemail setup example.com --dry-run
+zonekit plugin myemail setup example.com --dry-run
 ```
 
 ---
@@ -288,9 +288,9 @@ To add new plugin types or capabilities:
 
 ## Reference
 
-- [Plugin Interface Source](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/plugin.go)
-- [Migadu Plugin Example](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/migadu/migadu.go)
-- [Plugin Registry](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/registry.go)
+- [Plugin Interface Source](https://github.com/SamyRai/zonekit/blob/master/pkg/plugin/plugin.go)
+- [Migadu Plugin Example](https://github.com/SamyRai/zonekit/blob/master/pkg/plugin/migadu/migadu.go)
+- [Plugin Registry](https://github.com/SamyRai/zonekit/blob/master/pkg/plugin/registry.go)
 
 ---
 
@@ -305,4 +305,3 @@ If you create a useful plugin, consider contributing it back to the project:
 5. Submit a pull request
 
 See [Contributing Guide](Contributing) for more details.
-

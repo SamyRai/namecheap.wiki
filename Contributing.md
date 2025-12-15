@@ -1,6 +1,6 @@
 # Contributing
 
-> **Thank you for your interest in contributing to Namecheap DNS Manager!**
+> **Thank you for your interest in contributing to ZoneKit!**
 
 ---
 
@@ -21,8 +21,8 @@
 
 ```bash
 # 1. Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/namecheap.git
-cd namecheap
+git clone https://github.com/YOUR_USERNAME/zonekit.git
+cd zonekit
 
 # 2. Install dependencies
 go mod download
@@ -119,14 +119,14 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ### Bug Fixes
 
-- Check [Issues](https://github.com/SamyRai/namecheap/issues)
+- Check [Issues](https://github.com/SamyRai/zonekit/issues)
 - Look for "good first issue" labels
 
 ## Plugin Development
 
 See [Plugins](Plugins) wiki page and:
-- [Plugin README](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/README.md)
-- [Plugin Example](https://github.com/SamyRai/namecheap/blob/master/pkg/plugin/EXAMPLE.md)
+- [Plugin README](https://github.com/SamyRai/zonekit/blob/master/pkg/plugin/README.md)
+- [Plugin Example](https://github.com/SamyRai/zonekit/blob/master/pkg/plugin/EXAMPLE.md)
 
 ## Pull Request Process
 

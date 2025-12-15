@@ -2,7 +2,7 @@
 
 ## Overview
 
-Namecheap DNS Manager supports **multiple accounts**, allowing you to manage domains across different Namecheap accounts from a single tool.
+ZoneKit supports **multiple accounts**, allowing you to manage domains across different DNS provider accounts from a single tool.
 
 > **Tip:** You can switch between accounts easily or use a specific account for individual commands.
 
@@ -14,8 +14,8 @@ The tool automatically detects configuration files in this **priority order**:
 
 | Priority | Location | Use Case |
 |----------|----------|----------|
-| **1** | `./configs/.namecheap-dns.yaml` | Development (project directory) |
-| **2** | `~/.namecheap-dns.yaml` | Production (home directory) |
+| **1** | `./configs/.zonekit.yaml` | Development (project directory) |
+| **2** | `~/.zonekit.yaml` | Production (home directory) |
 | **3** | `--config /path/to/config.yaml` | Custom location (via flag) |
 
 > **Note:** The first found config file is used. Project directory config takes precedence.
@@ -28,6 +28,7 @@ The tool automatically detects configuration files in this **priority order**:
 ```yaml
 accounts:
   default:
+    provider: "namecheap"  # DNS provider: "namecheap", "cloudflare", etc.
     username: "your-namecheap-username"
     api_user: "your-api-username"
     api_key: "your-api-key-here"
@@ -36,6 +37,7 @@ accounts:
     description: "My main account"
 
   work:
+    provider: "namecheap"
     username: "work-username"
     api_user: "work-api-username"
     api_key: "work-api-key"
@@ -44,12 +46,20 @@ accounts:
     description: "Work account"
 
   sandbox:
+    provider: "namecheap"
     username: "sandbox-username"
     api_user: "sandbox-api-user"
     api_key: "sandbox-api-key"
     client_ip: "your.public.ip.address"
     use_sandbox: true
     description: "Testing environment"
+
+  # Example: Cloudflare account (when Cloudflare provider is implemented)
+  # cloudflare:
+  #   provider: "cloudflare"
+  #   api_key: "your-cloudflare-api-key"
+  #   email: "your-email@example.com"
+  #   description: "Cloudflare account"
 
 current_account: "default"
 ```
@@ -60,14 +70,19 @@ current_account: "default"
 
 | Field | Required | Description | Example |
 |-------|----------|-------------|---------|
-| `username` | Yes | Namecheap account username | `"myusername"` |
-| `api_user` | Yes | API username (may differ from username) | `"myapiuser"` |
-| `api_key` | Yes | API key from Namecheap | `"abc123..."` |
-| `client_ip` | Yes | Your public IP address | `"203.0.113.1"` |
+| `provider` | No | DNS provider name (defaults to "namecheap") | `"namecheap"`, `"cloudflare"` |
+| `username` | Yes* | Provider account username | `"myusername"` |
+| `api_user` | Yes* | API username (may differ from username) | `"myapiuser"` |
+| `api_key` | Yes* | API key from provider | `"abc123..."` |
+| `client_ip` | Yes* | Your public IP address (required for Namecheap) | `"203.0.113.1"` |
 | `use_sandbox` | No | Use sandbox environment (default: `false`) | `true` or `false` |
 | `description` | No | Account description | `"My main account"` |
 
+> **Note:** Fields marked with * are required for Namecheap provider. Other providers may have different required fields.
+
 ## Getting Your API Credentials
+
+### Namecheap Provider
 
 1. Log in to your Namecheap account
 2. Go to **Profile** → **Tools** → **API Access**
@@ -77,34 +92,38 @@ current_account: "default"
    - **API Key**: Your API key
    - **Whitelisted IP**: Your public IP address
 
+### Other Providers
+
+Different DNS providers have different authentication methods. Refer to each provider's documentation for their specific API credential requirements.
+
 ## Setting Up Your First Account
 
 ### Interactive Setup
 
 ```bash
 # Add an account interactively
-namecheap-dns account add
+zonekit account add
 
 # Or add with a specific name
-namecheap-dns account add personal
+zonekit account add personal
 ```
 
 ### Manual Setup
 
 1. Create the config file:
    ```bash
-   namecheap-dns config init
+   zonekit config init
    ```
 
 2. Edit the config file:
    ```bash
-   # Edit ~/.namecheap-dns.yaml or ./configs/.namecheap-dns.yaml
-   vim ~/.namecheap-dns.yaml
+   # Edit ~/.zonekit.yaml or ./configs/.zonekit.yaml
+   vim ~/.zonekit.yaml
    ```
 
 3. Validate your configuration:
    ```bash
-   namecheap-dns config validate
+   zonekit config validate
    ```
 
 ## Managing Multiple Accounts
@@ -112,31 +131,31 @@ namecheap-dns account add personal
 ### List All Accounts
 
 ```bash
-namecheap-dns account list
+zonekit account list
 ```
 
 ### Switch Accounts
 
 ```bash
-namecheap-dns account switch work
+zonekit account switch work
 ```
 
 ### Use Specific Account for One Command
 
 ```bash
-namecheap-dns --account work domain list
+zonekit --account work domain list
 ```
 
 ### Edit Account
 
 ```bash
-namecheap-dns account edit work
+zonekit account edit work
 ```
 
 ### Remove Account
 
 ```bash
-namecheap-dns account remove work
+zonekit account remove work
 ```
 
 ## Security Best Practices
@@ -148,11 +167,12 @@ namecheap-dns account remove work
 
 ## Sandbox Environment
 
-For testing, you can use Namecheap's sandbox environment:
+For testing, you can use the provider's sandbox environment (currently supported for Namecheap):
 
 ```yaml
 accounts:
   test:
+    provider: "namecheap"
     username: "sandbox-username"
     api_user: "sandbox-api-user"
     api_key: "sandbox-api-key"
@@ -167,22 +187,23 @@ accounts:
 
 Run:
 ```bash
-namecheap-dns config init
+zonekit config init
 ```
 
 ### "Account not found"
 
 Check available accounts:
 ```bash
-namecheap-dns account list
+zonekit account list
 ```
 
 ### API Connection Errors
 
 - Verify your API key is correct
-- Check that your client IP is whitelisted in Namecheap
+- Check that your client IP is whitelisted (for Namecheap provider)
 - Ensure you're not using sandbox credentials in production
 - Verify your IP hasn't changed (update if needed)
+- Confirm the `provider` field matches the provider you're trying to use
 
 ## Migration from Legacy Config
 

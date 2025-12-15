@@ -17,15 +17,15 @@
 
 ```bash
 # Create a new config file
-namecheap-dns config init
+zonekit config init
 
 # Or manually create it
-mkdir -p ~/.namecheap-dns.yaml
+mkdir -p ~/.zonekit.yaml
 # Edit the file with your credentials
 ```
 
 **Check:**
-- File exists at `~/.namecheap-dns.yaml` or `./configs/.namecheap-dns.yaml`
+- File exists at `~/.zonekit.yaml` or `./configs/.zonekit.yaml`
 - File has correct permissions (`chmod 600`)
 - File is readable
 
@@ -40,11 +40,11 @@ mkdir -p ~/.namecheap-dns.yaml
 
 ```bash
 # List all available accounts
-namecheap-dns account list
+zonekit account list
 
 # Verify account name spelling
 # Create the account if it doesn't exist
-namecheap-dns account add <account-name>
+zonekit account add <account-name>
 ```
 
 **Check:**
@@ -63,25 +63,26 @@ namecheap-dns account add <account-name>
 
 | Cause | How to Check | Solution |
 |-------|--------------|----------|
-| Incorrect API credentials | `namecheap-dns account show` | Update credentials in Namecheap |
-| IP not whitelisted | `curl ifconfig.me` | Add IP to Namecheap whitelist |
-| Sandbox in production | `namecheap-dns account show \| grep sandbox` | Set `use_sandbox: false` |
+| Incorrect API credentials | `zonekit account show` | Update credentials in provider settings |
+| IP not whitelisted | `curl ifconfig.me` | Add IP to provider whitelist (Namecheap) |
+| Sandbox in production | `zonekit account show \| grep sandbox` | Set `use_sandbox: false` |
+| Wrong provider | `zonekit account show` | Verify `provider` field matches intended provider |
 | Network issues | `ping api.namecheap.com` | Check internet connection |
 
 **Solutions:**
 
 ```bash
 # 1. Verify your account configuration
-namecheap-dns account show
+zonekit account show
 
 # 2. Check if using sandbox mode
-namecheap-dns account show | grep sandbox
+zonekit account show | grep sandbox
 
 # 3. Verify your IP address
 curl ifconfig.me
 
-# 4. Update IP in Namecheap API settings if changed
-# Go to: Profile → Tools → API Access → Whitelist IP
+# 4. Update IP in provider API settings if changed
+# For Namecheap: Profile → Tools → API Access → Whitelist IP
 ```
 
 </details>
@@ -91,29 +92,29 @@ curl ifconfig.me
 **Problem:** The API key is incorrect or expired.
 
 **Solution:**
-1. Log in to Namecheap
-2. Go to **Profile** → **Tools** → **API Access**
+1. Log in to your DNS provider account (e.g., Namecheap)
+2. Go to API settings (for Namecheap: **Profile** → **Tools** → **API Access**)
 3. Verify your API key
 4. Update it in your config:
    ```bash
-   namecheap-dns account edit <account-name>
+   zonekit account edit <account-name>
    ```
 
 #### "IP address not whitelisted"
 
-**Problem:** Your current IP address is not in the whitelist.
+**Problem:** Your current IP address is not in the whitelist (applies to Namecheap provider).
 
 **Solution:**
 1. Get your current IP:
    ```bash
    curl ifconfig.me
    ```
-2. Add it to Namecheap API whitelist:
-   - Go to **Profile** → **Tools** → **API Access**
+2. Add it to provider API whitelist:
+   - For Namecheap: Go to **Profile** → **Tools** → **API Access**
    - Add your IP address
 3. Update config if IP changed:
    ```bash
-   namecheap-dns account edit <account-name>
+   zonekit account edit <account-name>
    ```
 
 ### DNS Record Issues
@@ -125,14 +126,14 @@ curl ifconfig.me
 **Solution:**
 ```bash
 # List existing records
-namecheap-dns dns list <domain>
+zonekit dns list <domain>
 
 # Update instead of add
-namecheap-dns dns update <domain> <host> <type> <value>
+zonekit dns update <domain> <host> <type> <value>
 
 # Or delete first, then add
-namecheap-dns dns delete <domain> <host> <type>
-namecheap-dns dns add <domain> <host> <type> <value>
+zonekit dns delete <domain> <host> <type>
+zonekit dns add <domain> <host> <type> <value>
 ```
 
 #### "Record not found"
@@ -142,7 +143,7 @@ namecheap-dns dns add <domain> <host> <type> <value>
 **Solution:**
 ```bash
 # Verify the record exists
-namecheap-dns dns list <domain> | grep <host>
+zonekit dns list <domain> | grep <host>
 
 # Check exact hostname and type
 # Use '@' for root domain, not empty string
@@ -157,7 +158,7 @@ Supported types: `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`, `SRV`
 
 ```bash
 # Use correct type
-namecheap-dns dns add example.com www A 192.0.2.1
+zonekit dns add example.com www A 192.0.2.1
 ```
 
 ### Domain Issues
@@ -169,11 +170,11 @@ namecheap-dns dns add example.com www A 192.0.2.1
 **Solution:**
 ```bash
 # List all your domains
-namecheap-dns domain list
+zonekit domain list
 
 # Verify domain name spelling
 # Check if using correct account
-namecheap-dns --account <account-name> domain list
+zonekit --account <account-name> domain list
 ```
 
 #### "Domain not available"
@@ -185,7 +186,7 @@ namecheap-dns --account <account-name> domain list
 - Domain may be in redemption period
 - Check domain status:
   ```bash
-  namecheap-dns domain check <domain>
+  zonekit domain check <domain>
   ```
 
 ### Permission Issues
@@ -197,8 +198,8 @@ namecheap-dns --account <account-name> domain list
 **Solution:**
 ```bash
 # Fix permissions
-chmod 600 ~/.namecheap-dns.yaml
-chmod 600 ./configs/.namecheap-dns.yaml
+chmod 600 ~/.zonekit.yaml
+chmod 600 ./configs/.zonekit.yaml
 ```
 
 ### Build/Installation Issues
@@ -210,13 +211,13 @@ chmod 600 ./configs/.namecheap-dns.yaml
 **Solution:**
 ```bash
 # Add to PATH
-export PATH=$PATH:/path/to/namecheap-dns
+export PATH=$PATH:/path/to/zonekit
 
 # Or install to system
 make install
 
 # Or use full path
-/path/to/namecheap-dns --version
+/path/to/zonekit --version
 ```
 
 #### Build errors
@@ -247,22 +248,22 @@ The tool may output error messages to stderr. Check the output for detailed erro
 
 Some commands support verbose output:
 ```bash
-namecheap-dns domain list -v
+zonekit domain list -v
 ```
 
 ### Report Issues
 
 If you encounter a bug or need help:
-1. Check existing issues: https://github.com/SamyRai/namecheap/issues
+1. Check existing issues: https://github.com/SamyRai/zonekit/issues
 2. Create a new issue with:
    - Error message
    - Steps to reproduce
    - Your configuration (mask API keys)
-   - Version: `namecheap-dns --version`
+   - Version: `zonekit --version`
 
 ### Community Support
 
-- GitHub Issues: https://github.com/SamyRai/namecheap/issues
+- GitHub Issues: https://github.com/SamyRai/zonekit/issues
 - GitHub Discussions: (if enabled)
 
 ## Debug Mode
@@ -271,17 +272,17 @@ For advanced debugging, you can:
 
 1. Check configuration:
    ```bash
-   namecheap-dns config show
+   zonekit config show
    ```
 
 2. Validate configuration:
    ```bash
-   namecheap-dns config validate
+   zonekit config validate
    ```
 
 3. Test API connection:
    ```bash
-   namecheap-dns account show
-   namecheap-dns domain list
+   zonekit account show
+   zonekit domain list
    ```
 

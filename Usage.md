@@ -21,12 +21,12 @@
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `account list` | List all configured accounts | `namecheap-dns account list` |
-| `account add [name]` | Add new account (interactive) | `namecheap-dns account add work` |
-| `account switch <name>` | Switch default account | `namecheap-dns account switch work` |
-| `account show [name]` | Show account details | `namecheap-dns account show` |
-| `account edit [name]` | Edit account (interactive) | `namecheap-dns account edit work` |
-| `account remove <name>` | Remove account | `namecheap-dns account remove work` |
+| `account list` | List all configured accounts | `zonekit account list` |
+| `account add [name]` | Add new account (interactive) | `zonekit account add work` |
+| `account switch <name>` | Switch default account | `zonekit account switch work` |
+| `account show [name]` | Show account details | `zonekit account show` |
+| `account edit [name]` | Edit account (interactive) | `zonekit account edit work` |
+| `account remove <name>` | Remove account | `zonekit account remove work` |
 
 ### Examples
 
@@ -35,22 +35,22 @@
 
 ```bash
 # List all accounts
-namecheap-dns account list
+zonekit account list
 # Output:
 #   default (current)
 #   work
 #   personal
 
 # Add new account interactively
-namecheap-dns account add work
+zonekit account add work
 # Prompts for: username, API user, API key, client IP, sandbox mode, description
 
 # Switch default account
-namecheap-dns account switch work
+zonekit account switch work
 # Now 'work' is the default account
 
 # Show current account details (API keys are masked)
-namecheap-dns account show
+zonekit account show
 # Output:
 #   Account: work
 #   Username: workuser
@@ -68,18 +68,18 @@ namecheap-dns account show
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `domain list` | List all domains | `namecheap-dns domain list` |
-| `domain info <domain>` | Get domain details | `namecheap-dns domain info example.com` |
-| `domain check <domain>` | Check availability | `namecheap-dns domain check example.com` |
-| `domain renew <domain> [years]` | Renew domain | `namecheap-dns domain renew example.com 1` |
-| `domain nameservers get <domain>` | Get nameservers | `namecheap-dns domain nameservers get example.com` |
-| `domain nameservers set <domain> <ns1> [ns2]...` | Set nameservers | `namecheap-dns domain nameservers set example.com ns1.example.com ns2.example.com` |
-| `domain nameservers default <domain>` | Reset to default | `namecheap-dns domain nameservers default example.com` |
+| `domain list` | List all domains | `zonekit domain list` |
+| `domain info <domain>` | Get domain details | `zonekit domain info example.com` |
+| `domain check <domain>` | Check availability | `zonekit domain check example.com` |
+| `domain renew <domain> [years]` | Renew domain | `zonekit domain renew example.com 1` |
+| `domain nameservers get <domain>` | Get nameservers | `zonekit domain nameservers get example.com` |
+| `domain nameservers set <domain> <ns1> [ns2]...` | Set nameservers | `zonekit domain nameservers set example.com ns1.example.com ns2.example.com` |
+| `domain nameservers default <domain>` | Reset to default | `zonekit domain nameservers default example.com` |
 
 ### Domain List Output
 
 ```bash
-$ namecheap-dns domain list
+$ zonekit domain list
 
 Domain                    Expires        Auto-Renew  Premium
 ────────────────────────────────────────────────────────────
@@ -94,14 +94,14 @@ demo.org                   2026-03-10   Yes         No
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `dns list <domain>` | List all DNS records | `namecheap-dns dns list example.com` |
-| `dns add <domain> <host> <type> <value> [ttl]` | Add DNS record | `namecheap-dns dns add example.com www A 192.0.2.1` |
-| `dns update <domain> <host> <type> <value> [ttl]` | Update DNS record | `namecheap-dns dns update example.com www A 192.0.2.2` |
-| `dns delete <domain> <host> <type>` | Delete DNS record | `namecheap-dns dns delete example.com www A` |
-| `dns clear <domain>` | Clear all records | `namecheap-dns dns clear example.com` |
-| `dns bulk <domain> <file>` | Bulk operations | `namecheap-dns dns bulk example.com ops.yaml` |
-| `dns import <domain> <file>` | Import zone file | `namecheap-dns dns import example.com zone.txt` |
-| `dns export <domain> [file]` | Export zone file | `namecheap-dns dns export example.com` |
+| `dns list <domain>` | List all DNS records | `zonekit dns list example.com` |
+| `dns add <domain> <host> <type> <value> [ttl]` | Add DNS record | `zonekit dns add example.com www A 192.0.2.1` |
+| `dns update <domain> <host> <type> <value> [ttl]` | Update DNS record | `zonekit dns update example.com www A 192.0.2.2` |
+| `dns delete <domain> <host> <type>` | Delete DNS record | `zonekit dns delete example.com www A` |
+| `dns clear <domain>` | Clear all records | `zonekit dns clear example.com` |
+| `dns bulk <domain> <file>` | Bulk operations | `zonekit dns bulk example.com ops.yaml` |
+| `dns import <domain> <file>` | Import zone file | `zonekit dns import example.com zone.txt` |
+| `dns export <domain> [file]` | Export zone file | `zonekit dns export example.com` |
 
 ---
 
@@ -117,7 +117,7 @@ demo.org                   2026-03-10   Yes         No
 | **NS** | Name server | `ns1.example.com` |
 | **SRV** | Service record | `_service._tcp.example.com` |
 
-> **Tip:** Use `@` for root domain, not empty string. Example: `namecheap-dns dns add example.com @ A 192.0.2.1`
+> **Tip:** Use `@` for root domain, not empty string. Example: `zonekit dns add example.com @ A 192.0.2.1`
 
 ## Examples
 
@@ -127,7 +127,7 @@ demo.org                   2026-03-10   Yes         No
 <summary><strong>Add an A Record</strong></summary>
 
 ```bash
-namecheap-dns dns add example.com www A 192.0.2.1
+zonekit dns add example.com www A 192.0.2.1
 
 # Output:
 # Successfully added A record: www.example.com -> 192.0.2.1
@@ -139,7 +139,7 @@ namecheap-dns dns add example.com www A 192.0.2.1
 <summary><strong>Add an MX Record</strong></summary>
 
 ```bash
-namecheap-dns dns add example.com @ MX mail.example.com 10
+zonekit dns add example.com @ MX mail.example.com 10
 
 # Output:
 # Successfully added MX record: @example.com -> mail.example.com (priority: 10)
@@ -153,7 +153,7 @@ namecheap-dns dns add example.com @ MX mail.example.com 10
 <summary><strong>Add a CNAME Record</strong></summary>
 
 ```bash
-namecheap-dns dns add example.com www CNAME example.com
+zonekit dns add example.com www CNAME example.com
 
 # Output:
 # Successfully added CNAME record: www.example.com -> example.com
@@ -165,7 +165,7 @@ namecheap-dns dns add example.com www CNAME example.com
 <summary><strong>Add a TXT Record (SPF)</strong></summary>
 
 ```bash
-namecheap-dns dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
+zonekit dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
 
 # Output:
 # Successfully added TXT record: @example.com -> "v=spf1 include:_spf.example.com ~all"
@@ -177,13 +177,13 @@ namecheap-dns dns add example.com @ TXT "v=spf1 include:_spf.example.com ~all"
 
 ```bash
 # List only A records
-namecheap-dns dns list example.com | grep "A "
+zonekit dns list example.com | grep "A "
 
 # List only MX records
-namecheap-dns dns list example.com | grep "MX "
+zonekit dns list example.com | grep "MX "
 
 # List records for specific host
-namecheap-dns dns list example.com | grep "www"
+zonekit dns list example.com | grep "www"
 ```
 
 ## Using Specific Accounts
@@ -191,15 +191,15 @@ namecheap-dns dns list example.com | grep "www"
 ### Switch Account Permanently
 
 ```bash
-namecheap-dns account switch work
-namecheap-dns domain list  # Uses 'work' account
+zonekit account switch work
+zonekit domain list  # Uses 'work' account
 ```
 
 ### Use Account for Single Command
 
 ```bash
-namecheap-dns --account work domain list
-namecheap-dns --account personal dns list example.com
+zonekit --account work domain list
+zonekit --account personal dns list example.com
 ```
 
 ## Plugins
@@ -207,26 +207,26 @@ namecheap-dns --account personal dns list example.com
 ### List Available Plugins
 
 ```bash
-namecheap-dns plugin list
+zonekit plugin list
 ```
 
 ### Plugin Information
 
 ```bash
-namecheap-dns plugin info <plugin-name>
+zonekit plugin info <plugin-name>
 ```
 
 ### Using Plugins
 
 ```bash
 # Migadu email hosting setup
-namecheap-dns migadu setup example.com
+zonekit migadu setup example.com
 
 # Verify Migadu setup
-namecheap-dns migadu verify example.com
+zonekit migadu verify example.com
 
 # Remove Migadu records
-namecheap-dns migadu remove example.com
+zonekit migadu remove example.com
 ```
 
 ## Bulk Operations
@@ -254,7 +254,7 @@ operations:
 
 Run:
 ```bash
-namecheap-dns dns bulk example.com operations.yaml
+zonekit dns bulk example.com operations.yaml
 ```
 
 ## Dry Run Mode
@@ -262,20 +262,20 @@ namecheap-dns dns bulk example.com operations.yaml
 Some commands support `--dry-run` to preview changes:
 
 ```bash
-namecheap-dns migadu setup example.com --dry-run
+zonekit migadu setup example.com --dry-run
 ```
 
 ## Getting Help
 
 ```bash
 # General help
-namecheap-dns help
+zonekit help
 
 # Command-specific help
-namecheap-dns account --help
-namecheap-dns domain --help
-namecheap-dns dns --help
-namecheap-dns plugin --help
+zonekit account --help
+zonekit domain --help
+zonekit dns --help
+zonekit plugin --help
 ```
 
 ## Common Workflows
@@ -284,44 +284,44 @@ namecheap-dns plugin --help
 
 ```bash
 # 1. Check domain
-namecheap-dns domain check newdomain.com
+zonekit domain check newdomain.com
 
 # 2. List current DNS records
-namecheap-dns dns list newdomain.com
+zonekit dns list newdomain.com
 
 # 3. Add required records
-namecheap-dns dns add newdomain.com @ A 192.0.2.1
-namecheap-dns dns add newdomain.com www CNAME newdomain.com
+zonekit dns add newdomain.com @ A 192.0.2.1
+zonekit dns add newdomain.com www CNAME newdomain.com
 
 # 4. Verify setup
-namecheap-dns dns list newdomain.com
+zonekit dns list newdomain.com
 ```
 
 ### Migrating Email Hosting (Migadu)
 
 ```bash
 # 1. Setup Migadu DNS records
-namecheap-dns migadu setup example.com --dry-run
+zonekit migadu setup example.com --dry-run
 
 # 2. Review changes, then apply
-namecheap-dns migadu setup example.com
+zonekit migadu setup example.com
 
 # 3. Verify setup
-namecheap-dns migadu verify example.com
+zonekit migadu verify example.com
 ```
 
 ### Managing Multiple Accounts
 
 ```bash
 # 1. Add accounts
-namecheap-dns account add personal
-namecheap-dns account add work
+zonekit account add personal
+zonekit account add work
 
 # 2. List domains from different accounts
-namecheap-dns --account personal domain list
-namecheap-dns --account work domain list
+zonekit --account personal domain list
+zonekit --account work domain list
 
 # 3. Switch default account
-namecheap-dns account switch work
+zonekit account switch work
 ```
 
