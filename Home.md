@@ -39,21 +39,21 @@ make build
 
 ## Repository Links
 
-| Resource | Link |
-|----------|------|
-| **Repository** | [github.com/SamyRai/zonekit](https://github.com/SamyRai/zonekit) |
-| **Issues** | [Report Issues](https://github.com/SamyRai/zonekit/issues) |
-| **Releases** | [View Releases](https://github.com/SamyRai/zonekit/releases) |
-| **License** | [MIT License](https://github.com/SamyRai/zonekit/blob/master/LICENSE) |
+| Resource       | Link                                                                          |
+| -------------- | ----------------------------------------------------------------------------- |
+| **Repository** | [github.com/SamyRai/zonekit](https://github.com/SamyRai/zonekit)              |
+| **Issues**     | [Report Issues](https://github.com/SamyRai/zonekit/issues)                    |
+| **Releases**   | [View Releases](https://github.com/SamyRai/zonekit/releases)                  |
+| **License**    | [MIT License](https://github.com/SamyRai/zonekit/blob/master/LICENSE)         |
 | **Versioning** | [VERSIONING.md](https://github.com/SamyRai/zonekit/blob/master/VERSIONING.md) |
 
 ---
 
 ## Version Information
 
-| Version | Status | Release Date |
-|---------|--------|--------------|
-| **0.1.0** | Pre-release | 2025-11-22 |
+| Version   | Status      | Release Date |
+| --------- | ----------- | ------------ |
+| **0.1.0** | Pre-release | 2025-11-22   |
 
 > **Note:** For detailed version management, see [VERSIONING.md](https://github.com/SamyRai/zonekit/blob/master/VERSIONING.md) in the main repository.
 

@@ -29,13 +29,13 @@ type Plugin interface {
 
 Each plugin can provide multiple commands. Commands receive a `Context` that provides:
 
-| Component | Description |
-|-----------|-------------|
-| `Domain` | Domain name being operated on |
-| `DNS` | DNS service for managing records |
-| `Args` | Additional command arguments |
-| `Flags` | Command flags (dry-run, replace, confirm, etc.) |
-| `Output` | Output writer for displaying results |
+| Component | Description                                     |
+| --------- | ----------------------------------------------- |
+| `Domain`  | Domain name being operated on                   |
+| `DNS`     | DNS service for managing records                |
+| `Args`    | Additional command arguments                    |
+| `Flags`   | Command flags (dry-run, replace, confirm, etc.) |
+| `Output`  | Output writer for displaying results            |
 
 ---
 
@@ -253,13 +253,13 @@ zonekit plugin myemail setup example.com --dry-run
 
 The `Context` provided to plugin commands includes:
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Domain` | `string` | The domain name being operated on |
-| `DNS` | `Service` | DNS service instance for managing records |
-| `Args` | `[]string` | Additional command arguments |
-| `Flags` | `map[string]interface{}` | Command flags (dry-run, replace, confirm, etc.) |
-| `Output` | `OutputWriter` | Output writer for displaying messages |
+| Field    | Type                     | Description                                     |
+| -------- | ------------------------ | ----------------------------------------------- |
+| `Domain` | `string`                 | The domain name being operated on               |
+| `DNS`    | `Service`                | DNS service instance for managing records       |
+| `Args`   | `[]string`               | Additional command arguments                    |
+| `Flags`  | `map[string]interface{}` | Command flags (dry-run, replace, confirm, etc.) |
+| `Output` | `OutputWriter`           | Output writer for displaying messages           |
 
 ---
 

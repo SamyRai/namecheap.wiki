@@ -39,15 +39,15 @@ current_account: "default"
 
 ### Configuration Fields
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `provider` | No | DNS provider name (default: "namecheap") |
-| `username` | Yes | Provider account username |
-| `api_user` | Yes | API username (may differ from username) |
-| `api_key` | Yes | API key from provider |
-| `client_ip` | Yes | Public IP address (whitelisted in provider) |
-| `use_sandbox` | No | Use sandbox environment (default: false) |
-| `description` | No | Account description |
+| Field         | Required | Description                                 |
+| ------------- | -------- | ------------------------------------------- |
+| `provider`    | No       | DNS provider name (default: "namecheap")    |
+| `username`    | Yes      | Provider account username                   |
+| `api_user`    | Yes      | API username (may differ from username)     |
+| `api_key`     | Yes      | API key from provider                       |
+| `client_ip`   | Yes      | Public IP address (whitelisted in provider) |
+| `use_sandbox` | No       | Use sandbox environment (default: false)    |
+| `description` | No       | Account description                         |
 
 > **Note:** Requirements vary by provider. The fields above are for Namecheap.## Getting API Credentials
 

@@ -30,13 +30,13 @@ zonekit account add <account-name>
 
 ### Common Causes and Solutions
 
-| Issue | Check | Solution |
-|-------|-------|----------|
-| Invalid credentials | `zonekit account show` | Update API key and username |
-| IP not whitelisted | `curl ifconfig.me` | Whitelist IP in provider settings |
-| Sandbox mode | `grep use_sandbox ~/.zonekit.yaml` | Set `use_sandbox: false` |
-| Wrong provider | `zonekit account show` | Verify `provider` field |
-| Network issues | `ping api.namecheap.com` | Check internet connection |
+| Issue               | Check                              | Solution                          |
+| ------------------- | ---------------------------------- | --------------------------------- |
+| Invalid credentials | `zonekit account show`             | Update API key and username       |
+| IP not whitelisted  | `curl ifconfig.me`                 | Whitelist IP in provider settings |
+| Sandbox mode        | `grep use_sandbox ~/.zonekit.yaml` | Set `use_sandbox: false`          |
+| Wrong provider      | `zonekit account show`             | Verify `provider` field           |
+| Network issues      | `ping api.namecheap.com`           | Check internet connection         |
 
 ### Invalid API key
 

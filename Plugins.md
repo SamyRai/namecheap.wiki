@@ -10,11 +10,11 @@ Configure DNS records for Migadu email hosting.
 
 **Commands:**
 
-| Command | Description |
-|---------|-------------|
-| `migadu setup <domain>` | Configure all required DNS records |
-| `migadu verify <domain>` | Verify DNS records are correct |
-| `migadu remove <domain>` | Remove Migadu DNS records |
+| Command                  | Description                        |
+| ------------------------ | ---------------------------------- |
+| `migadu setup <domain>`  | Configure all required DNS records |
+| `migadu verify <domain>` | Verify DNS records are correct     |
+| `migadu remove <domain>` | Remove Migadu DNS records          |
 
 **Example:**
 

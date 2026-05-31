@@ -12,18 +12,18 @@
 
 ### Commands
 
-| Command | Description |
-|---------|-------------|
-| `account list` | List all configured accounts |
-| `account add [name]` | Add new account (interactive) |
-| `account switch <name>` | Switch default account |
-| `account show [name]` | Show account details (API keys masked) |
-| `account edit [name]` | Edit account interactively |
-| `account remove <name>` | Remove account |
+| Command                 | Description                            |
+| ----------------------- | -------------------------------------- |
+| `account list`          | List all configured accounts           |
+| `account add [name]`    | Add new account (interactive)          |
+| `account switch <name>` | Switch default account                 |
+| `account show [name]`   | Show account details (API keys masked) |
+| `account edit [name]`   | Edit account interactively             |
+| `account remove <name>` | Remove account                         |
 
 ### Examples
 
-```bash
+````bash
 # List accounts
 zonekit account list
 
@@ -124,7 +124,7 @@ zonekit domain list  # Uses 'work' account
 
 # Use specific account for one command
 zonekit --account personal domain list
-```
+````
 
 ## Plugins
 

@@ -74,15 +74,15 @@ make lint
 
 ### Commit Types
 
-| Type | Description | Example |
-|------|-------------|---------|
-| `feat:` | New feature | `feat: add SRV record support` |
-| `fix:` | Bug fix | `fix: handle API timeouts` |
-| `docs:` | Documentation | `docs: update installation guide` |
-| `style:` | Code style | `style: format with gofmt` |
-| `refactor:` | Refactoring | `refactor: simplify config loading` |
-| `test:` | Tests | `test: add DNS service tests` |
-| `chore:` | Maintenance | `chore: update dependencies` |
+| Type        | Description   | Example                             |
+| ----------- | ------------- | ----------------------------------- |
+| `feat:`     | New feature   | `feat: add SRV record support`      |
+| `fix:`      | Bug fix       | `fix: handle API timeouts`          |
+| `docs:`     | Documentation | `docs: update installation guide`   |
+| `style:`    | Code style    | `style: format with gofmt`          |
+| `refactor:` | Refactoring   | `refactor: simplify config loading` |
+| `test:`     | Tests         | `test: add DNS service tests`       |
+| `chore:`    | Maintenance   | `chore: update dependencies`        |
 
 ## Contribution Areas
 
