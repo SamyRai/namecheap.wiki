@@ -108,10 +108,11 @@ zonekit account remove work
 
 ## Security
 
+- **OS Keyring Integration:** API keys and OAuth tokens are securely stored in the native OS keychain (Keychain Access on macOS, Secret Service on Linux, Credential Vault on Windows) when `zonekit config set` is used.
+- **Audit Logging:** All mutating commands (Add, Update, Delete, BulkReplace, Register, Renew) are audited in standard JSON format in `~/.zonekit/audit.log`.
 - **File Permissions:** Config files use `600` (owner read/write only)
-- **API Keys:** Masked in output (shows first 4 and last 4 characters)
-- **Version Control:** Config files excluded from git by default
-- **Testing:** Use `use_sandbox: true` for sandbox environments
+- **API Keys:** Masked in output (shows first 4 characters)
+- **Environment Fallbacks:** Missing credentials fallback securely to `ZONEKIT_{PROVIDER}_API_KEY` style environment variables for CI/CD environments.
 
 ## Sandbox Environment
 

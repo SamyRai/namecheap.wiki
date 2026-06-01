@@ -3,6 +3,7 @@
 ## Overview
 
 - [Account Management](#account-management)
+- [Authentication](#authentication)
 - [Domain Management](#domain-management)
 - [DNS Records](#dns-records)
 - [Plugins](#plugins)
@@ -35,6 +36,21 @@ zonekit account switch work
 
 # Show account details
 zonekit account show
+```
+
+## Authentication
+
+### Commands
+
+| Command | Description |
+|---------|-------------|
+| `auth login <provider>` | Login via OAuth and save tokens to OS Keyring |
+
+### Examples
+
+```bash
+# Login with Google Cloud DNS (example)
+zonekit auth login google
 ```## Domain Management
 
 ### Commands
@@ -44,7 +60,9 @@ zonekit account show
 | `domain list` | List all domains |
 | `domain info <domain>` | Get domain details |
 | `domain check <domain>` | Check domain availability |
+| `domain register <domain>` | Register new domain using default contact profile |
 | `domain renew <domain> [years]` | Renew domain registration |
+| `domain dnssec <enable|disable|status> <domain>` | Manage DNSSEC configuration |
 | `domain nameservers get <domain>` | Get current nameservers |
 | `domain nameservers set <domain> <ns1> [ns2...]` | Set custom nameservers |
 | `domain nameservers default <domain>` | Reset to provider defaults |
@@ -58,8 +76,14 @@ zonekit domain list
 # Check availability
 zonekit domain check example.com
 
+# Register domain
+zonekit domain register example.com
+
 # Get domain info
 zonekit domain info example.com
+
+# Enable DNSSEC
+zonekit domain dnssec enable example.com
 
 # Set nameservers
 zonekit domain nameservers set example.com ns1.provider.com ns2.provider.com
